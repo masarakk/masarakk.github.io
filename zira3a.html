@@ -7,7 +7,7 @@
 <meta name="description" content="رحلة الزراعة: ازرع أشجار سعودية على خريطة الأقمار الصناعية الحقيقية">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<title>وجهتي</title>
+<title>موطن</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Readex+Pro:wght@300;400;500;600;700&family=Reem+Kufi:wght@600;700&display=swap">
 <style>
@@ -860,12 +860,12 @@ main{padding-block:26px 64px}
 
 
 <header class="top"><div class="top-in">
-  <a class="logo" href="#home" aria-label="وجهتي الرئيسية"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c-6 0-10.5 4.6-10.5 10.4C5.5 20 16 30 16 30s10.5-10 10.5-17.6C26.5 6.6 22 2 16 2z" fill="currentColor"/><path d="M10 15.5l3.2-4 2.6 3 2-2.4 4.2 3.4" fill="none" stroke="#F6D69B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>وجهتي</a>
+  <a class="logo" href="#home" aria-label="موطن، الرئيسية"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c-6 0-10.5 4.6-10.5 10.4C5.5 20 16 30 16 30s10.5-10 10.5-17.6C26.5 6.6 22 2 16 2z" fill="currentColor"/><path d="M11 17.5c0-4.6 3.4-7.6 9-7.8-.2 5.6-3.2 9-7.8 9z" fill="#F6D69B"/><path d="M11.2 18.6l5.2-5.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>موطن</a>
   <nav class="nav" id="nav"></nav>
 </div></header>
 <main id="view"></main>
 <nav class="tabs" id="tabs" aria-label="التنقل"></nav>
-<footer>وجهتي · دليل تفاعلي للسياحة في المدن السعودية</footer>
+<footer>موطن · دليل تفاعلي للسياحة في المدن السعودية</footer>
 <div id="layer"></div>
 
 <script>
@@ -1807,7 +1807,7 @@ function forestSVG(trees,small){
   const tg=placed.map(p=>`<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})" class="ftree${lastMine&&p.t===lastMine&&p.t.fresh?' grow':''}"><title>${esc(TREES[p.t.t].n)}${p.t.n?' · زرعتها '+esc(p.t.n):''}</title><ellipse cx="0" cy="2" rx="${(26*p.s).toFixed(1)}" ry="${(5*p.s).toFixed(1)}" fill="rgba(60,40,10,.18)"/>${treeG(p.t.t,p.s)}${p.t.uid===mine?`<circle cx="0" cy="${(-120*p.s).toFixed(1)}" r="4" fill="#fff" stroke="#0F5B4B" stroke-width="2"/>`:''}</g>`).join('');
   const birds=st>=3?`<g fill="none" stroke="#3B4A44" stroke-width="2.2" stroke-linecap="round" class="fbirds"><path d="M640 70 q8 -8 16 0 q8 -8 16 0"/><path d="M700 96 q6 -6 12 0 q6 -6 12 0"/><path d="M590 104 q5 -5 10 0 q5 -5 10 0"/></g>`:'';
   const gaz=st>=4?`<g transform="translate(860 300)" fill="#C08A52"><ellipse cx="0" cy="-20" rx="20" ry="9"/><path d="M14 -24 l8 -16 l6 2 l-6 14z"/><path d="M24 -40 l-2 -12 M27 -39 l2 -12" stroke="#5A3A20" stroke-width="2"/><path d="M-14 -14 v16 M-8 -14 v16 M8 -14 v16 M14 -14 v16" stroke="#C08A52" stroke-width="3"/></g>`:'';
-  return `<svg viewBox="0 0 1000 380" class="forest-svg" role="img" aria-label="غابة وجهتي فيها ${n} شجرة">
+  return `<svg viewBox="0 0 1000 380" class="forest-svg" role="img" aria-label="غابة موطن فيها ${n} شجرة">
     <defs><linearGradient id="fSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs>
     <rect width="1000" height="380" fill="url(#fSky)"/><circle cx="860" cy="74" r="38" fill="#FFF3D6" opacity=".9"/>
     <path d="M0 225 C150 190 300 215 450 200 C600 186 780 214 1000 196 L1000 380 L0 380Z" fill="${st>=2?'#CFC88A':'#E6C68C'}" opacity=".7"/>
@@ -1853,7 +1853,7 @@ async function plantTree(){
   try{
     const item={id:Math.random().toString(36).slice(2,10),t:selTree,n:name,at:Date.now()};
     await LIVE.db.doc('forest/'+LIVE.uid).set({trees:[...mine,item]});
-    FOREST.fresh=item.id; toast('انزرعت شجرتك في غابة وجهتي 🌱');
+    FOREST.fresh=item.id; toast('انزرعت شجرتك في غابة موطن 🌱');
   }catch(e){ const c=e&&e.code; if(c==='invalid_argument'||c==='not_granted'){LIVE.canWrite=false;} toast('ما انزرعت، حاول مرة ثانية'); }
   plantBusy=false; refreshForest();
   const sc=$('#fscene'); if(sc) sc.scrollIntoView({behavior:'smooth',block:'center'});
@@ -1880,7 +1880,7 @@ function wildList(){ const l=WILD.filter(w=>wildF==='all'||w.ty===wildF); return
   <div class="wwhere">${ic('pin')} ${w.c.map(id=>`<a href="#${id}">${byId[id].name}</a>`).join('، ')}</div></article>`; }).join(''); }
 function envScreen(){
   return `<div class="screen">
-  <section class="env-hero"${WPHOTO_URL['المها العربي']?` style="--ph:url(${WPHOTO_URL['المها العربي']})"`:''}><div><h1>${GAMEONLY?'رحلة الزراعة 🌱':'بيئتنا'}</h1><p>${GAMEONLY?'سوّ شخصيتك، واختر مكان حقيقي في السعودية يحتاج تشجير، وانزل له بالقمر الصناعي وازرع واسقِ بنفسك.</p><p hidden>':''}ازرع شجرة في غابة وجهتي، وتعرّف على الحيوانات والنباتات اللي تعيش معنا في السعودية.</p></div></section>
+  <section class="env-hero"${WPHOTO_URL['المها العربي']?` style="--ph:url(${WPHOTO_URL['المها العربي']})"`:''}><div><h1>${GAMEONLY?'رحلة الزراعة 🌱':'بيئتنا'}</h1><p>${GAMEONLY?'سوّ شخصيتك، واختر مكان حقيقي في السعودية يحتاج تشجير، وانزل له بالقمر الصناعي وازرع واسقِ بنفسك.</p><p hidden>':''}ازرع شجرة في غابة موطن، وتعرّف على الحيوانات والنباتات اللي تعيش معنا في السعودية.</p></div></section>
   <div class="seg" role="tablist"><button type="button" role="tab" data-etab="forest" aria-selected="${envTab==='forest'}">🎮 رحلة الزراعة</button><button type="button" role="tab" data-etab="wild" aria-selected="${envTab==='wild'}">🐾 الحياة الفطرية</button></div>
   ${envTab==='story'?storyHTML():envTab==='forest'?gameHTML()+`<p class="note" style="text-align:center">الأشجار في اللعبة افتراضية · مبادرة السعودية الخضراء تستهدف زراعة ١٠ مليارات شجرة في المملكة</p>`:`<section>
     <div class="chips" id="wf">${Object.entries(WTY).map(([k,t])=>`<button class="chip" data-wf="${k}" aria-pressed="${k===wildF}">${t}</button>`).join('')}</div>
@@ -2142,10 +2142,10 @@ async function makeCert(){
   x.strokeStyle='#B5864A'; x.lineWidth=6; x.strokeRect(40,40,W-80,H-80); x.lineWidth=2; x.strokeRect(58,58,W-116,H-116);
   const ch=await svgToImg(charSVG(G.char||{g:'girl',skin:0,color:0})); if(ch) x.drawImage(ch,150,300,300,520);
   x.direction='rtl'; x.textAlign='right'; const R=W-150;
-  x.fillStyle='#0F5B4B'; x.font=F('700 40px'); x.fillText('وجهتي · رحلة الزراعة',R,150);
+  x.fillStyle='#0F5B4B'; x.font=F('700 40px'); x.fillText('موطن · رحلة الزراعة',R,150);
   x.fillStyle='#B5864A'; x.font=F('600 84px'); x.fillText('شهادة زراعة',R,270);
   x.fillStyle='#1D2A26'; x.font=F('400 38px'); x.fillText('نشهد أن',R,360);
-  x.fillStyle='#0F5B4B'; x.font=F('700 76px'); x.fillText((G.char&&G.char.name)||'مزارع وجهتي',R,460);
+  x.fillStyle='#0F5B4B'; x.font=F('700 76px'); x.fillText((G.char&&G.char.name)||'مزارع موطن',R,460);
   x.fillStyle='#1D2A26'; x.font=F('400 38px'); x.fillText(`زرع ${treesW(mine.length)} وسقاها في ${places.length===1?'مكان واحد':places.length===2?'مكانين':places.length?nAr(places.length)+' أماكن':'غابة الموقع'}:`,R,540);
   x.font=F('500 34px'); x.fillStyle='#3B4A44'; let y=610;
   (places.length?places:['_']).slice(0,4).forEach(pid=>{ const l=mine.filter(t=>pid==='_'?!gpById[t.p]:t.p===pid); x.fillText(`🌳 ${pid==='_'?'غابة الموقع':gpById[pid].n} — ${treesW(l.length)}`,R,y); y+=56; });
@@ -2496,13 +2496,13 @@ addEventListener('resize',()=>{ if(WD.view&&WD.measure) WD.measure(); if(ST.cv&&
 /* ---------- router & events ---------- */
 function render(){
   killMaps(); const r=current(); const V=$('#view');
-  if(byId[r]){ selCity=r; V.innerHTML=details(byId[r]); document.title=byId[r].name+' · وجهتي'; }
-  else if(r==='cities'){ V.innerHTML=cities(); document.title='المدن · وجهتي'; }
-  else if(r==='env'){ if(GAMEONLY) envTab='forest'; V.innerHTML=envScreen(); document.title=GAMEONLY?'رحلة الزراعة 🌱':'بيئتنا · وجهتي'; }
-  else if(r==='plan'){ V.innerHTML=planScreen(); document.title='رحلتي · وجهتي'; }
-  else if(r==='fav'){ V.innerHTML=favScreen(); document.title='المفضلة · وجهتي'; }
-  else if(r==='admin'){ V.innerHTML=adminScreen(); document.title='الإدارة · وجهتي'; }
-  else { V.innerHTML=home(); document.title='وجهتي'; }
+  if(byId[r]){ selCity=r; V.innerHTML=details(byId[r]); document.title=byId[r].name+' · موطن'; }
+  else if(r==='cities'){ V.innerHTML=cities(); document.title='المدن · موطن'; }
+  else if(r==='env'){ if(GAMEONLY) envTab='forest'; V.innerHTML=envScreen(); document.title=GAMEONLY?'رحلة الزراعة 🌱':'بيئتنا · موطن'; }
+  else if(r==='plan'){ V.innerHTML=planScreen(); document.title='رحلتي · موطن'; }
+  else if(r==='fav'){ V.innerHTML=favScreen(); document.title='المفضلة · موطن'; }
+  else if(r==='admin'){ V.innerHTML=adminScreen(); document.title='الإدارة · موطن'; }
+  else { V.innerHTML=home(); document.title='موطن · اكتشف أرضك وازرع فيها'; }
   drawNav(); window.scrollTo(0,0); startEye(); startCollage(); initMaps(); gInitMap(); wInit(); storyInit(); loadWx(); xRelax(); if(xSel&&$('#xstage')) xShow(xSel);
 }
 let planDays=null;
