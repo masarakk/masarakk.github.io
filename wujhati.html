@@ -6,6 +6,9 @@
 <meta name="description" content="موطن: دليل تفاعلي لمدن السعودية وطبيعتها بخريطة حقيقية ثلاثية الأبعاد">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <title>موطن</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Readex+Pro:wght@300;400;500;600;700&family=Reem+Kufi:wght@600;700&display=swap">
@@ -1499,7 +1502,8 @@ async function resolveNames(){
 async function initLive(){
   let db=null,user=null; const assets=null;
   if(window.claude&&window.claude.use){ [db,user]=await Promise.all(['db','user'].map(n=>window.claude.use(n).catch(()=>null))); }
-  else if(GH){ db=localDB(); LIVE.local=true; LIVE.uid='me'; LIVE.owner=true; LIVE.canWrite=true; LIVE.names.me={name:'أنت'}; }
+  else if(GH){ try{ const f=await fireDB(); db=f.db; LIVE.uid=f.uid; LIVE.owner=false; LIVE.canWrite=true; LIVE.names[f.uid]={name:'أنت'}; }
+    catch(e){ console.warn('firebase off',e); db=localDB(); LIVE.local=true; LIVE.uid='me'; LIVE.owner=true; LIVE.canWrite=true; LIVE.names.me={name:'أنت'}; } }
   else { LIVE.failed=true; refreshComm(); refreshForest(); return; }
   if(!db){ LIVE.failed=true; refreshComm(); refreshForest(); return; }
   Object.assign(LIVE,{db,user,assets});
@@ -1536,7 +1540,7 @@ async function submitPost(cid){
   }catch(e){
     draft.busy=false; refreshComm(); const t=$('#ctext'); if(t) t.value=text;
     const c=e&&e.code; if(c==='invalid_argument'){LIVE.canWrite=false;refreshComm();toast('ما تقدر تنشر هنا، المشاركة لأعضاء الموقع');}
-    else if(c==='too_large') toast('الصورة كبيرة، جرّب صورة أصغر'); else if(c==='unsupported_type') toast('نوع الصورة غير مدعوم'); else if(c==='quota_exceeded'||c==='quota_or_state') toast('امتلأت مساحة الموقع، ما نقدر نضيف الحين'); else if(c==='not_granted') toast('رفع الصور غير متاح لك'); else toast('ما انتشرت، حاول مرة ثانية');
+    else if(c==='too_large') toast('الصورة كبيرة، جرّب صورة أصغر'); else if(c==='unsupported_type') toast('نوع الصورة غير مدعوم'); else if(c==='quota_exceeded'||c==='quota_or_state') toast('امتلأت مساحة الموقع، ما نقدر نضيف الحين'); else if(c==='not_granted') toast('رفع الصور غير متاح لك'); else if(c==='denied') toast('المشاركة مقفلة حاليًا، جرّب بعدين'); else toast('ما انتشرت، حاول مرة ثانية');
   }
 }
 async function deletePost(uid,id){
@@ -1651,6 +1655,20 @@ function initMaps(){
 }
 function mapFail(){ GL=false; killMaps(); const y=scrollY; render(); scrollTo(0,y); }
 function killMaps(){ mpStop(); cancelAnimationFrame(ST.raf); ST.run=false; stopAudio(); MAPS.forEach(m=>{try{m.remove();}catch(_){}}); MAPS=[]; MV.home=MV.detail=MV.pin=MV.game=null; cancelAnimationFrame(WD.raf); WD.view=null; }
+const FB_CONFIG={apiKey:"AIzaSyCli-0N60CXGHPvb94VoXUFGQT7mpW_1kI",authDomain:"mawtin-4b6f4.firebaseapp.com",projectId:"mawtin-4b6f4",storageBucket:"mawtin-4b6f4.firebasestorage.app",messagingSenderId:"1027632593684",appId:"1:1027632593684:web:df1260f158ebf82b5be001",databaseURL:"https://mawtin-4b6f4-default-rtdb.firebaseio.com"};
+async function fireDB(){
+  if(typeof firebase==='undefined'||!firebase.database) throw new Error('no sdk');
+  if(!firebase.apps.length) firebase.initializeApp(FB_CONFIG);
+  const auth=firebase.auth();
+  const u=auth.currentUser||await new Promise((res,rej)=>{ const off=auth.onAuthStateChanged(x=>{ if(x){off();res(x);} }); auth.signInAnonymously().catch(e=>{off();rej(e);}); setTimeout(()=>rej(new Error('timeout')),12000); });
+  const rt=firebase.database();
+  const map=p=>{ const q=p.split('/'); return (q[0]==='posts'&&q[2]==='pics')?'pics/'+q[1]+'/'+q[3]:p; };
+  const wrap=pr=>pr.catch(e=>{ const m=String(e&&(e.code||e.message)||''); throw {code:/denied/i.test(m)?'denied':m||'x'}; });
+  return { uid:u.uid, db:{
+    doc:p=>{ const r=rt.ref(map(p)); return { get:async()=>{ const s=await r.get(); return {exists:s.exists(),data:()=>s.val()}; }, set:v=>wrap(r.set(JSON.parse(JSON.stringify(v)))), delete:()=>wrap(r.remove()) }; },
+    collection:col=>({ n:1000, limit(k){ this.n=k; return this; }, onSnapshot(f,err){ const q=rt.ref(col).limitToLast(this.n); const h=s=>{ const docs=[]; s.forEach(c=>{ docs.push({id:c.key,data:()=>c.val()}); }); f({metadata:{fromCache:false},docs}); }; q.on('value',h,e=>{ console.warn(e); err&&err(e); }); return ()=>q.off('value',h); } })
+  }};
+}
 function localDB(){
   const K='wj_localdb'; let data; try{data=JSON.parse(localStorage.getItem(K))||{};}catch(_){data={};}
   const subs=[]; const save=()=>{ try{localStorage.setItem(K,JSON.stringify(data));}catch(_){ throw {code:'quota_exceeded'}; } };
