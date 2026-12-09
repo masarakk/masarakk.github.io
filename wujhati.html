@@ -9,7 +9,13 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<title>موطن</title>
+<title>موطن · اكتشف مدن السعودية</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2c-6 0-10.5 4.6-10.5 10.4C5.5 20 16 30 16 30s10.5-10 10.5-17.6C26.5 6.6 22 2 16 2z' fill='%230E5A4A'/%3E%3Cpath d='M11 17.5c0-4.6 3.4-7.6 9-7.8-.2 5.6-3.2 9-7.8 9z' fill='%23F6D69B'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0E5A4A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="موطن · اكتشف مدن السعودية">
+<meta property="og:description" content="خريطة تفاعلية ثلاثية الأبعاد، معالم كل مدينة، أفضل وقت للزيارة، وتجارب الزوار.">
+<meta property="og:locale" content="ar_SA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Readex+Pro:wght@300;400;500;600;700&family=Reem+Kufi:wght@600;700&display=swap">
 <style>
@@ -856,6 +862,37 @@ main{padding-block:26px 64px}
 .faq details{border-radius:18px}
 .dialog{border-radius:30px}
 .opt{font-family:var(--fd);font-weight:500}
+
+/* mobile polish */
+@media (max-width:700px){
+  .hero{align-items:flex-end}
+  .hero::after{background:linear-gradient(to top,rgba(9,52,43,.97) 0%,rgba(9,52,43,.93) 60%,rgba(9,52,43,.5) 80%,rgba(9,52,43,.08) 100%)}
+  .acts{grid-template-columns:1fr 1fr}
+  .acts>.act:last-child:nth-child(odd){grid-column:1/-1}
+  #actres{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:2px 2px 10px;scrollbar-width:none}
+  #actres::-webkit-scrollbar{display:none}
+  #actres>.ccard{flex:0 0 80%;scroll-snap-align:center}
+  .yearbar{grid-template-columns:repeat(6,1fr);gap:5px}
+}
+
+/* game polish + guess the city */
+html:has(.gplay) .tabs,html.noscroll .tabs{display:none!important}
+.gmk[data-gplace="thumamah"],.gmk[data-gplace="disah"],.gmk[data-gplace="raghadan"],.gmk[data-gplace="ghada"]{flex-direction:column-reverse}
+.gmk[data-gplace="ahsa"] b{position:absolute;left:calc(100% + 6px);top:9px}
+.gq{overflow:hidden;padding:0}
+.gq-intro,.gq-end{padding:22px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.gq-intro p,.gq-end p,.gq-fb p{margin:0}
+.gq-art{position:relative;aspect-ratio:16/9;max-height:360px;width:100%}
+.gq-art svg{display:block;width:100%;height:100%}
+.gq-n{position:absolute;top:12px;inset-inline-start:12px;background:rgba(12,40,33,.8);color:#fff;border-radius:999px;padding:2px 12px;font-size:13px}
+.gq-b{padding:16px}
+.gq-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gq-opt{border:1.5px solid var(--line);background:var(--surface);border-radius:16px;padding:12px;font:600 16px var(--fd);cursor:pointer;color:var(--ink);transition:background .15s,border-color .15s}
+.gq-opt.ok{background:var(--green);border-color:var(--green);color:var(--surface)}
+.gq-opt.bad{background:var(--rose);border-color:var(--rose);color:#fff}
+.gq-opt:disabled{cursor:default}
+.gq-fb{margin-top:14px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.gq-score{font:700 42px var(--fd);color:var(--green);line-height:1.2}
 </style>
 </head>
 <body>
@@ -926,7 +963,7 @@ const CITIES = [
   places:[
    {n:'جدة التاريخية (البلد)',d:'بيوت تراثية برواشين خشبية وأسواق شعبية قديمة.',t:'عصر'},
    {n:'كورنيش جدة',d:'ممشى طويل على البحر الأحمر وجلسات بحرية.',t:'مساء'},
-   {n:'نافورة الملك فهد',d:'من أعلى النوافير في العالم، تبان من الكورنيش.',t:'مساء'},
+   {n:'نافورة الملك فهد',d:'من أعلى النوافير في العالم، تُرى من الكورنيش.',t:'مساء'},
    {n:'بيت نصيف',d:'من أشهر البيوت التاريخية في البلد.',t:'صباح'}]},
  {id:'alula',name:'العلا',region:'منطقة المدينة المنورة',tags:['تراث','صحراء'],kind:'rocks',pal:['#F4A56A','#FBD9B4','#C8693A','#9E4A26','#E8B37E'],months:[10,11,12,1,2,3],
   about:'متحف مفتوح بين الجبال الصخرية؛ آثار أنباط وحضارات قديمة وتكوينات صخرية مذهلة.',
@@ -940,7 +977,7 @@ const CITIES = [
  {id:'abha',name:'أبها',region:'منطقة عسير',tags:['جبال'],kind:'mountains',pal:['#A9C7D9','#E6EEF2','#5E8B6E','#3F6B52','#FFFFFF'],months:[6,7,8,9],
   about:'عروس الجنوب؛ جبال خضراء وضباب وجو معتدل في الصيف، وقرى تراثية ملونة.',
   fact:'جبال السودة من أعلى المرتفعات في المملكة، ويقارب ارتفاعها ٣٠٠٠ متر.',
-  food:'العريكة بالعسل والسمن من أشهر أكلات الجنوب.',tip:'خذ جاكيت خفيف حتى في الصيف، الجو يبرد في المرتفعات.',
+  food:'العريكة بالعسل والسمن من أشهر أكلات الجنوب.',tip:'خذ معطفًا خفيفًا حتى في الصيف، فالجو يبرد في المرتفعات.',
   places:[
    {n:'السودة',d:'قمم خضراء وضباب وتلفريك بإطلالة رائعة.',t:'صباح'},
    {n:'قرية رجال ألمع',d:'قرية تراثية بمبانٍ حجرية ملوّنة متدرجة.',t:'عصر'},
@@ -976,7 +1013,7 @@ const CITIES = [
  {id:'tabuk',name:'تبوك',region:'منطقة تبوك',tags:['جبال','صحراء','بحر'],kind:'desert',pal:['#F2B98A','#FCE3CB','#B9774D','#8A5534','#7BB8C9'],months:[10,11,12,1,2,3,4],
   about:'بوابة الشمال؛ أودية وجبال وشواطئ هادئة على البحر الأحمر، وطبيعة متنوعة.',
   fact:'جبل اللوز في تبوك من الأماكن القليلة في المملكة التي قد تكتسي بالثلج شتاءً.',
-  food:'مزارع تبوك مشهورة بالورود والفواكه.',tip:'تابع حالة الطقس في الشتاء إذا تبي تشوف الثلج في جبل اللوز.',
+  food:'مزارع تبوك مشهورة بالورود والفواكه.',tip:'تابع حالة الطقس في الشتاء إذا أردت رؤية الثلج في جبل اللوز.',
   places:[
    {n:'وادي الديسة',d:'وادٍ بين جبال صخرية ومياه ونخيل.',t:'صباح'},
    {n:'قلعة تبوك',d:'قلعة تاريخية في وسط المدينة.',t:'عصر'},
@@ -985,7 +1022,7 @@ const CITIES = [
  {id:'unaizah',name:'القصيم',region:'بريدة · عنيزة',tags:['تراث','صحراء'],kind:'dunes',pal:['#F7CF8E','#FCEBCF','#E2A85F','#C1843F','#8A6A3E'],months:[11,12,1,2,3],
   about:'سلة غذاء المملكة وقلب نجد؛ مزارع نخيل وتمور، وأسواق تراثية وبيوت طينية في عنيزة، ونفود ذهبية للتخييم.',
   fact:'سوق التمور في بريدة من أكبر أسواق التمور في العالم، وتُلقّب عنيزة بـ«باريس نجد».',
-  food:'الكليجا القصيمية مع القهوة، والتمر السكري الشهير.',tip:'زُر القصيم في موسم التمور عشان تعيش أجواء الأسواق والمزادات.',
+  food:'الكليجا القصيمية مع القهوة، والتمر السكري الشهير.',tip:'زُر القصيم في موسم التمور لتعيش أجواء الأسواق والمزادات.',
   places:[
    {n:'سوق التمور ببريدة',d:'سوق ومزادات تمور ضخمة في موسم الصرام.',t:'صباح'},
    {n:'سوق المسوكف بعنيزة',d:'سوق تراثي بدكاكين طينية وأجواء شعبية.',t:'مساء'},
@@ -1099,7 +1136,7 @@ function eyeSVG(){
   const scenes=EYE_CITIES.map((id,i)=>`<g class="irisScene" data-i="${i}" opacity="${i?0:1}">${scene(byId[id],300,300).replace('<svg ',`<svg x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" `)}</g>`).join('');
   const alm='M211 132 Q222 120.5 234 129.5 Q225 139.5 211 132Z';
   const face='M210 86 C224 90 233 102 235 116 C236 121 237 124 235.5 128 C234 132 237 138 241 144 C244 148 249 151 250.5 153.5 C251 156 248 157.5 244 157.5 C242 158 241 160 241.5 162.5 C242 164 245 165.5 244.5 167.5 C244 169.5 240.5 170.5 239.5 171.5 C241 173 243.5 175 243 177.5 C242.5 180 239 181.5 237.5 182.5 C238.5 185 241 188 240 192 C238.5 197 232 203 224 205.5 C220 206.5 216 206.5 213 206 L217 240 C219 262 222 282 224 300 L158 300 C168 276 176 250 178 230 C174 200 168 160 172 128 C176 100 192 86 210 86Z';
-  return `<svg id="eyeSvg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="بنت بشعر كيرلي تنظر من الجنب، والكاميرا تقرب لعينها وفيها مشاهد من المدن السعودية">
+  return `<svg id="eyeSvg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="فتاة بشعر مجعّد تنظر من الجانب، والكاميرا تقترب من عينها وفيها مشاهد من المدن السعودية">
   <defs>
     <radialGradient id="eBg" cx="30%" cy="35%" r="85%"><stop offset="0" stop-color="#F7DDB0"/><stop offset=".45" stop-color="#E9A97C"/><stop offset="1" stop-color="#2C6E5E"/></radialGradient>
     <linearGradient id="eSkin" x1="0" y1="0" x2="1" y2=".4"><stop offset="0" stop-color="#C98B66"/><stop offset=".55" stop-color="#E9B48D"/><stop offset="1" stop-color="#F6D2B1"/></linearGradient>
@@ -1234,7 +1271,7 @@ function toast(t){ const el=document.createElement('div'); el.className='toast';
 const isFav = (cid,n) => favs.includes(cid+'|'+n);
 function toggleFav(cid,n,btn){
   const k=cid+'|'+n; const i=favs.indexOf(k);
-  if(i>=0){favs.splice(i,1);toast('انحذف من المفضلة');} else {favs.push(k);toast('انضاف للمفضلة ♥');}
+  if(i>=0){favs.splice(i,1);toast('حُذف من المفضلة');} else {favs.push(k);toast('أُضيف إلى المفضلة ♥');}
   store.set('favs',favs); if(btn) btn.setAttribute('aria-pressed',String(i<0)); drawNav();
 }
 
@@ -1245,7 +1282,7 @@ function current(){ if(GAMEONLY) return 'env'; const h=location.hash.slice(1); r
 function drawNav(){
   const r=current(), sec = byId[r]?'cities':r;
   const n = favs.length?`<span class="badge">${favs.length}</span>`:'';
-  $('#nav').innerHTML = NAV.map(([k,t,i])=>`<a href="#${k}" ${sec===k?'aria-current="page"':''}>${ic(i)}${t}${k==='fav'?n:''}</a>`).join('')+`<a href="#admin" ${sec==='admin'?'aria-current="page"':''}>${ic('gear')}الإدارة</a>`;
+  $('#nav').innerHTML = NAV.map(([k,t,i])=>`<a href="#${k}" ${sec===k?'aria-current="page"':''}>${ic(i)}${t}${k==='fav'?n:''}</a>`).join('')+(sec==='admin'?`<a href="#admin" aria-current="page">${ic('gear')}الإدارة</a>`:'');
   $('#tabs').innerHTML = NAV.map(([k,t,i])=>`<a href="#${k}" ${sec===k?'aria-current="page"':''}>${ic(i)}${t}${k==='fav'?n:''}</a>`).join('');
 }
 
@@ -1255,7 +1292,7 @@ function cityCard(c){
   return `<a class="card ccard" href="#${c.id}"><div class="art">${scene(c)}<span class="reg">${c.region}</span></div>
   <div class="body"><h3>${c.name}</h3><p>${c.about}</p>
   <div class="row">${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-  <div class="meta"><span>${ic('cal')} أفضل وقت: ${monthsTxt(c)}</span>${rateChip(c.id)||(goodNow(c)?'<span class="tag s">مناسبة الحين</span>':'')}</div></div></a>`;
+  <div class="meta"><span>${ic('cal')} أفضل وقت: ${monthsTxt(c)}</span>${rateChip(c.id)||(goodNow(c)?'<span class="tag s">مناسبة الآن</span>':'')}</div></div></a>`;
 }
 function home(){
   const c=byId[selCity];
@@ -1268,12 +1305,13 @@ function home(){
       <h1>اكتشف السعودية<br><span>مدينة مدينة</span></h1>
       <p>خريطة تفاعلية، ومعالم كل مدينة وأفضل وقت لزيارتها، ومخطط رحلة يرتب لك أيامك.</p>
       <div class="search" id="hs">${ic('search')}<input id="hq" type="search" placeholder="ابحث عن مدينة أو مَعلم…" autocomplete="off" aria-label="بحث"><div class="sugg" id="hsugg" hidden></div></div>
-      <div class="hero-btns"><button class="btn pri" data-quiz>${ic('spark')} وش يناسبني؟</button><a class="btn ghost" href="#plan">${ic('route')} خطط رحلتك</a></div>
+      <div class="hero-btns"><button class="btn pri" data-quiz>${ic('spark')} ماذا يناسبني؟</button><a class="btn ghost" href="#plan">${ic('route')} خطط رحلتك</a></div>
     </div>
   </section>
 
   ${xmapHTML()}
   ${ideasHTML()}
+  ${guessHTML()}
   ${envTeaser()}
   ${faqHTML()}</div>`;
 }
@@ -1287,27 +1325,27 @@ function previewHTML(c){
 }
 function monthRes(){
   const l=CITIES.filter(c=>c.months.includes(selMonth));
-  return l.length? l.map(c=>`<a class="mres" href="#${c.id}"><i>${scene(c,60,60)}</i>${c.name}</a>`).join('') : `<span class="note">ما فيه مدن مقترحة لهذا الشهر.</span>`;
+  return l.length? l.map(c=>`<a class="mres" href="#${c.id}"><i>${scene(c,60,60)}</i>${c.name}</a>`).join('') : `<span class="note">لا توجد مدن مقترحة لهذا الشهر.</span>`;
 }
 
 let fType='الكل', fQ='', cTab='list';
 const CMAP=()=>{ const c=byId[selCity]; return `<section>
-    <div class="sec-h"><div><h2>الخريطة الحقيقية 3D</h2><p>شوارع وأقمار صناعية ومبانٍ مجسمة · اضغط على مدينة تطير لها، أو ابحث عن أي مكان</p></div><a class="link" href="#cities">كل المدن ${ic('fwd')}</a></div>
+    <div class="sec-h"><div><h2>الخريطة الحقيقية 3D</h2><p>شوارع وأقمار صناعية ومبانٍ مجسمة · اضغط على مدينة للانتقال إليها، أو ابحث عن أي مكان</p></div><a class="link" href="#cities">كل المدن ${ic('fwd')}</a></div>
     <div class="mapwrap" style="margin-top:12px">
       <div class="card gmapc" id="gmapc"><div id="gmap"></div>
-        <div class="msearch" id="ms"><div class="in">${ic('search')}<input id="mq" type="search" placeholder="ابحث عن أي مكان بالسعودية…" autocomplete="off" aria-label="بحث في الخريطة"></div><div class="msugg" id="msugg" hidden></div></div>
+        <div class="msearch" id="ms"><div class="in">${ic('search')}<input id="mq" type="search" placeholder="ابحث عن أي مكان في السعودية…" autocomplete="off" aria-label="بحث في الخريطة"></div><div class="msugg" id="msugg" hidden></div></div>
         <button type="button" class="mreset" id="mreset">${ic('pin')} كل المملكة</button></div>
       <div class="card preview" id="pv">${previewHTML(c)}</div>
     </div>
   </section>`; };
 const CMONTH=()=>`<section>
-    <div class="sec-h"><div><h2>أفضل وقت للزيارة</h2><p>اختر الشهر وتطلع لك المدن الي جوها حلو فيه</p></div></div>
+    <div class="sec-h"><div><h2>أفضل وقت للزيارة</h2><p>اختر الشهر لتظهر لك المدن ذات الجو المعتدل فيه</p></div></div>
     <div class="months" style="margin-top:12px" id="months">${MONTHS.map((m,i)=>`<button class="month" data-m="${i+1}" aria-pressed="${i+1===selMonth}">${m}</button>`).join('')}</div>
     <div class="month-res" id="mres">${monthRes()}</div>
   </section>`;
 function cities(){
   return `<div class="screen">
-  <div class="sec-h"><div><h2 style="font-size:28px">المدن</h2><p>تصفّح المدن، أو شوفها على الخريطة، أو اختر حسب الشهر</p></div></div>
+  <div class="sec-h"><div><h2 style="font-size:28px">المدن</h2><p>تصفّح المدن، أو شاهدها على الخريطة، أو اختر حسب الشهر</p></div></div>
   <div class="seg" role="tablist">${[['list','القائمة'],...(GL?[['map','الخريطة 3D']]:[]),['month','أفضل وقت']].map(([k,t])=>`<button type="button" role="tab" data-ctab="${k}" aria-selected="${cTab===k}">${t}</button>`).join('')}</div>
   ${cTab==='map'&&GL?CMAP():cTab==='month'?CMONTH():`<div class="listbar"><div class="search">${ic('search')}<input id="lq" type="search" placeholder="ابحث باسم المدينة أو المنطقة" value="${esc(fQ)}" aria-label="بحث في المدن"></div></div>
   <div class="chips" id="types">${['الكل',...TYPES.map(t=>t[0])].map(t=>`<button class="chip" data-t="${t}" aria-pressed="${t===fType}">${t}</button>`).join('')}</div>
@@ -1316,7 +1354,7 @@ function cities(){
 function cityList(){
   const q=fQ.trim();
   const l=CITIES.filter(c=>(fType==='الكل'||c.tags.includes(fType))&&(!q||c.name.includes(q)||c.region.includes(q)||c.places.some(p=>p.n.includes(q))));
-  return l.length?`<div class="grid">${l.map(cityCard).join('')}</div>`:`<div class="empty"><b>ما لقينا مدينة بهذا الاسم</b>جرّب كلمة ثانية أو اختر «الكل».</div>`;
+  return l.length?`<div class="grid">${l.map(cityCard).join('')}</div>`:`<div class="empty"><b>لم نجد مدينة بهذا الاسم</b>جرّب كلمة أخرى أو اختر «الكل».</div>`;
 }
 
 function details(c){
@@ -1327,20 +1365,20 @@ function details(c){
   <div class="dgrid"><div class="col">
     <section class="card pad"><h2>عن المدينة</h2><p>${c.about}</p></section>
     ${GL?`<section class="card dmapc" id="dmapc"><div id="dmap" data-city="${c.id}"></div><span class="dmap-h">${ic('pin')} ${c.name} على الخريطة</span></section>`:''}
-    <section><div class="sec-h"><h2>المعالم والأماكن</h2><p>${ps.length} أماكن · احفظ الي يعجبك ♥</p></div>
-      <div class="places" style="margin-top:12px">${ps.map((p,i)=>`<article class="card place">${p.mine?'<span class="mine">مضاف من الإدارة</span>':''}<h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="when"><span class="tag s">${ic(p.t==='مساء'?'spark':'sun')} ${p.t}</span>${GL?`<button type="button" class="gl" data-geo="${c.id}|${i}">${ic('pin')} على الخريطة</button>`:''}<a class="gl" target="_blank" rel="noopener" href="${gmq(p.n,c.name)}">${ic('route')} قوقل ماب</a></div>
+    <section><div class="sec-h"><h2>المعالم والأماكن</h2><p>${ps.length} أماكن · احفظ ما يعجبك ♥</p></div>
+      <div class="places" style="margin-top:12px">${ps.map((p,i)=>`<article class="card place">${p.mine?'<span class="mine">مضاف من الإدارة</span>':''}<h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="when"><span class="tag s">${ic(p.t==='مساء'?'spark':'sun')} ${p.t}</span>${GL?`<button type="button" class="gl" data-geo="${c.id}|${i}">${ic('pin')} على الخريطة</button>`:''}<a class="gl" target="_blank" rel="noopener" href="${gmq(p.n,c.name)}">${ic('route')} خرائط قوقل</a></div>
       <button class="heart" data-fav="${c.id}|${esc(p.n)}" aria-pressed="${isFav(c.id,p.n)}" aria-label="أضف للمفضلة">${ic('heart')}</button></article>`).join('')}</div></section>
     <section class="comm" id="comm" data-city="${c.id}"><div class="sec-h"><div><h2>تجارب الزوار</h2><p>انطباعات وصور وملاحظات من زاروا ${c.name}</p></div></div><div id="commBody">${commHTML(c)}</div></section>
   </div><div class="col">
     <section class="card pad"><h2>${ic('cal')} أفضل وقت للزيارة</h2><p>${monthsTxt(c)}</p>
       <div class="yearbar">${MONTHS.map((m,i)=>`<span class="${c.months.includes(i+1)?'good':''} ${i+1===nowM?'now':''}" title="${m}">${m.slice(0,3)}</span>`).join('')}</div>
       <div class="legend"><span><i></i>وقت مناسب</span><span><i style="background:none;outline:2px solid var(--sand)"></i>الشهر الحالي</span></div></section>
-    ${GH?`<section class="card pad" id="wx" data-city="${c.id}"><h2>${ic('sun')} الجو الحين</h2><div id="wxb"><p class="note">جاري التحميل…</p></div></section>`:''}
+    ${GH?`<section class="card pad" id="wx" data-city="${c.id}"><h2>${ic('sun')} الطقس الآن</h2><div id="wxb"><p class="note">جاري التحميل…</p></div></section>`:''}
     ${cityWildHTML(c)}
     <section class="card pad fact"><h2>${ic('bulb')} تعرف؟</h2><p>${c.fact}</p></section>
     <section class="card pad"><h2>${ic('food')} جرّب</h2><p>${c.food}</p></section>
     <section class="card pad"><h2>${ic('spark')} نصيحة</h2><p>${c.tip}</p></section>
-    <div class="side-cta"><button class="btn pri" data-plan="${c.id}">${ic('route')} خطط رحلتك إلى ${c.name}</button><button class="btn ghost" data-quiz>${ic('spark')} وش يناسبني؟</button></div>
+    <div class="side-cta"><button class="btn pri" data-plan="${c.id}">${ic('route')} خطط رحلتك إلى ${c.name}</button><button class="btn ghost" data-quiz>${ic('spark')} ماذا يناسبني؟</button></div>
   </div></div></div>`;
 }
 
@@ -1353,10 +1391,10 @@ function buildPlan(cid,days){
     const day=[];
     for(const t of ['صباح','عصر','مساء']){
       let p=pool[t].find(x=>!used.has(x.n)) || all.find(x=>!used.has(x.n));
-      if(!p){ p={n:'وقت حر واستكشاف',d:'تجول في المدينة على راحتك.',t}; } else used.add(p.n);
+      if(!p){ p={n:'وقت حر واستكشاف',d:'تجوّل في المدينة كما تشاء.',t}; } else used.add(p.n);
       day.push({n:p.n,d:p.d,t});
     }
-    if(d===0) day.splice(2,0,{n:'تجربة أكل شعبي',d:c.food,t:'غداء'});
+    if(d===0) day.splice(2,0,{n:'تجربة طعام شعبي',d:c.food,t:'غداء'});
     out.push(day);
   }
   return {city:cid,days,items:out};
@@ -1364,31 +1402,31 @@ function buildPlan(cid,days){
 function planScreen(){
   const cid = plan?plan.city:selCity; const days = plan?plan.days:2;
   return `<div class="screen">
-  <div class="sec-h"><div><h2 style="font-size:28px">مخطط الرحلة</h2><p>اختر المدينة وعدد الأيام، ونرتب لك جدول يوم بيوم</p></div></div>
+  <div class="sec-h"><div><h2 style="font-size:28px">مخطط الرحلة</h2><p>اختر المدينة وعدد الأيام، ونرتب لك جدولًا يومًا بيوم</p></div></div>
   <div class="planner">
     <form class="card form" id="pform">
       <div class="field"><label for="pcity">المدينة</label><select id="pcity">${CITIES.map(c=>`<option value="${c.id}" ${c.id===cid?'selected':''}>${c.name}</option>`).join('')}</select></div>
       <div class="field"><label>عدد الأيام</label><div class="days" id="pdays">${[1,2,3,4,5].map(n=>`<button type="button" data-d="${n}" aria-pressed="${n===days}">${n}</button>`).join('')}</div></div>
       <button class="btn pri" type="submit">${ic('route')} رتّب رحلتي</button>
       ${plan?`<button class="btn ghost" type="button" id="pclear">${ic('x')} مسح الخطة</button>`:''}
-      <p class="note">تقدر تحذف أي نشاط من الجدول، والخطة تنحفظ في جهازك.</p>
+      <p class="note">يمكنك حذف أي نشاط من الجدول، والخطة تُحفظ في جهازك.</p>
     </form>
     <div class="plan-list" id="plist">${planList()}</div>
   </div></div>`;
 }
 function planList(){
-  if(!plan) return `<div class="empty"><b>ما سويت خطة للحين</b>اختر المدينة وعدد الأيام واضغط «رتّب رحلتي».</div>`;
+  if(!plan) return `<div class="empty"><b>لم تُنشئ خطة بعد</b>اختر المدينة وعدد الأيام واضغط «رتّب رحلتي».</div>`;
   const c=byId[plan.city];
-  return `<div class="card" style="overflow:hidden"><div style="aspect-ratio:21/6;max-width:100%">${scene(c,700,200)}</div><div class="pad row" style="justify-content:space-between"><div><h2 style="margin:0">رحلتك إلى ${c.name}</h2><span class="note">${plan.days} ${plan.days>2?'أيام':plan.days===2?'يومين':'يوم'} · ${c.region}</span></div><a class="link" href="#${c.id}">عن المدينة ${ic('fwd')}</a></div></div>`+
+  return `<div class="card" style="overflow:hidden"><div style="aspect-ratio:21/6;max-width:100%">${scene(c,700,200)}</div><div class="pad row" style="justify-content:space-between"><div><h2 style="margin:0">رحلتك إلى ${c.name}</h2><span class="note">${plan.days} ${plan.days>2?'أيام':plan.days===2?'يومان':'يوم'} · ${c.region}</span></div><a class="link" href="#${c.id}">عن المدينة ${ic('fwd')}</a></div></div>`+
     plan.items.map((day,di)=>`<section class="card day"><div class="day-h"><b>${di+1}</b><h3>اليوم ${['الأول','الثاني','الثالث','الرابع','الخامس'][di]}</h3></div>
-    ${day.length?day.map((s,si)=>`<div class="slot"><span class="t">${s.t}</span><div class="n">${esc(s.n)}<small>${esc(s.d)}</small></div><button class="x" data-rm="${di}-${si}" aria-label="حذف">${ic('x')}</button></div>`).join(''):'<p class="note">يوم حر بدون أنشطة.</p>'}</section>`).join('');
+    ${day.length?day.map((s,si)=>`<div class="slot"><span class="t">${s.t}</span><div class="n">${esc(s.n)}<small>${esc(s.d)}</small></div><button class="x" data-rm="${di}-${si}" aria-label="حذف">${ic('x')}</button></div>`).join(''):'<p class="note">يوم حر دون أنشطة.</p>'}</section>`).join('');
 }
 
 function favScreen(){
   const l=favs.map(k=>{const [cid,n]=k.split('|'); const c=byId[cid]; if(!c) return ''; const p=placesOf(c).find(x=>x.n===n)||{d:''};
     return `<div class="card fav"><i>${scene(c,60,60)}</i><div><b>${esc(n)}</b><small>${c.name} · ${esc(p.d)}</small></div><button class="heart" style="position:static" data-fav="${esc(k)}" aria-pressed="true" aria-label="حذف من المفضلة">${ic('heart')}</button></div>`;}).join('');
-  return `<div class="screen"><div class="sec-h"><div><h2 style="font-size:28px">المفضلة</h2><p>الأماكن الي حفظتها من صفحات المدن</p></div></div>
-  ${favs.length?`<div class="favs">${l}</div>`:`<div class="empty"><b>المفضلة فاضية</b>افتح أي مدينة واضغط ♥ على المكان الي يعجبك.<br><br><a class="btn pri" href="#cities">تصفح المدن</a></div>`}</div>`;
+  return `<div class="screen"><div class="sec-h"><div><h2 style="font-size:28px">المفضلة</h2><p>الأماكن التي حفظتها من صفحات المدن</p></div></div>
+  ${favs.length?`<div class="favs">${l}</div>`:`<div class="empty"><b>المفضلة فارغة</b>افتح أي مدينة واضغط ♥ على المكان الذي يعجبك.<br><br><a class="btn pri" href="#cities">تصفح المدن</a></div>`}</div>`;
 }
 
 function adminScreen(){
@@ -1400,16 +1438,16 @@ function adminScreen(){
     <div class="field"><label for="adesc">وصف قصير</label><input id="adesc" required maxlength="90" placeholder="جملة تعرّف بالمكان"></div>
     <div class="field"><label for="atime">أفضل وقت في اليوم</label><select id="atime"><option>صباح</option><option>عصر</option><option>مساء</option></select></div>
     <button class="btn pri" type="submit">${ic('plus')} إضافة المكان</button>
-    <p class="note">الإضافات تنحفظ في هذا الجهاز وتظهر مباشرة في صفحة المدينة ومخطط الرحلة.</p>
+    <p class="note">الإضافات تُحفظ في هذا الجهاز وتظهر مباشرة في صفحة المدينة ومخطط الرحلة.</p>
   </form>
-  <div class="favs">${rows||'<div class="empty"><b>ما فيه إضافات</b>الأماكن الي تضيفها تطلع هنا.</div>'}</div></div></div>`;
+  <div class="favs">${rows||'<div class="empty"><b>لا توجد إضافات</b>الأماكن التي تضيفها تظهر هنا.</div>'}</div></div></div>`;
 }
 
 /* ---------- quiz ---------- */
 const QZ=[
-  {q:'وش تحب أكثر في الرحلات؟',k:'tag',o:[['البحر','بحر','wave'],['الجبال والضباب','جبال','mount'],['التراث والتاريخ','تراث','castle'],['الصحراء والبر','صحراء','dune']]},
-  {q:'متى ناوي تسافر؟',k:'season',o:[['الشتاء','w','snow'],['الصيف','s','sun'],['الربيع','sp','spark'],['الحين','now','cal']]},
-  {q:'مع مين بتسافر؟',k:'who',o:[['العائلة','fam','family'],['الأصدقاء','fr','users'],['لحالي','me','user'],['أي أحد','any','spark']]}
+  {q:'ماذا تحب أكثر في الرحلات؟',k:'tag',o:[['البحر','بحر','wave'],['الجبال والضباب','جبال','mount'],['التراث والتاريخ','تراث','castle'],['الصحراء والبر','صحراء','dune']]},
+  {q:'متى تنوي السفر؟',k:'season',o:[['الشتاء','w','snow'],['الصيف','s','sun'],['الربيع','sp','spark'],['الآن','now','cal']]},
+  {q:'مع من ستسافر؟',k:'who',o:[['العائلة','fam','family'],['الأصدقاء','fr','users'],['وحدي','me','user'],['أي أحد','any','spark']]}
 ];
 function quiz(){
   const ans={}; let step=0;
@@ -1427,10 +1465,10 @@ function quiz(){
       const sc=CITIES.map(c=>({c,s:(c.tags.includes(ans.tag)?3:0)+(c.months.some(m=>months.includes(m))?2:0)+(ans.who==='fam'&&c.tags.includes('مدينة')?.5:0)})).sort((a,b)=>b.s-a.s);
       const best=sc[0].c, alt=sc.slice(1,3).map(x=>x.c);
       inner=`<div class="result"><span class="tag s" style="align-self:flex-start">نقترح لك</span><div class="art">${scene(best,500,250)}</div><h2 style="font-size:28px">${best.name}</h2><p style="margin:0;color:var(--muted)">${best.about}</p><p class="note">أفضل وقت: ${monthsTxt(best)}</p>
-      <div class="row"><a class="btn pri" href="#${best.id}" data-close>شوف التفاصيل</a><button class="btn sec" data-plan="${best.id}" data-close>${ic('route')} خطط رحلة</button></div>
-      <p class="note">خيارات ثانية: ${alt.map(c=>`<a class="link" href="#${c.id}" data-close>${c.name}</a>`).join(' · ')}</p></div>`;
+      <div class="row"><a class="btn pri" href="#${best.id}" data-close>عرض التفاصيل</a><button class="btn sec" data-plan="${best.id}" data-close>${ic('route')} خطط رحلة</button></div>
+      <p class="note">خيارات أخرى: ${alt.map(c=>`<a class="link" href="#${c.id}" data-close>${c.name}</a>`).join(' · ')}</p></div>`;
     }
-    L.innerHTML=`<div class="modal" data-bg><div class="dialog" role="dialog" aria-modal="true" aria-label="وش يناسبني"><div class="row" style="justify-content:space-between"><strong>${ic('spark')} وش يناسبني؟</strong><button class="x" data-close aria-label="إغلاق">${ic('x')}</button></div>${inner}</div></div>`;
+    L.innerHTML=`<div class="modal" data-bg><div class="dialog" role="dialog" aria-modal="true" aria-label="ماذا يناسبني"><div class="row" style="justify-content:space-between"><strong>${ic('spark')} ماذا يناسبني؟</strong><button class="x" data-close aria-label="إغلاق">${ic('x')}</button></div>${inner}</div></div>`;
     const first=L.querySelector('.opt,.btn'); if(first) first.focus();
   }
   L.onclick=e=>{
@@ -1442,36 +1480,36 @@ function quiz(){
 
 /* ---------- visitors: live experiences (db + assets) ---------- */
 const LIVE={db:null,user:null,assets:null,uid:null,owner:false,canWrite:null,ready:false,failed:false,timedOut:false,posts:[],names:{}};
-const MOODS=[[5,'رائعة'],[4,'حلوة'],[3,'عادية'],[2,'ما عجبتني']];
+const MOODS=[[5,'رائعة'],[4,'جميلة'],[3,'عادية'],[2,'لم تعجبني']];
 let draft={rating:5,kind:'review',file:null,preview:null,busy:false};
-const ratingOf=cid=>{const l=LIVE.posts.filter(p=>p.city===cid&&p.rating);return l.length?{avg:l.reduce((a,p)=>a+p.rating,0)/l.length,n:l.length}:null};
+const ratingOf=cid=>{const m={};LIVE.posts.forEach(p=>{if(p.city===cid&&p.rating&&(!m[p.uid]||p.at>m[p.uid].at))m[p.uid]=p;});const l=Object.values(m);return l.length?{avg:l.reduce((a,p)=>a+p.rating,0)/l.length,n:l.length}:null};
 const starStr=r=>'★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r));
 const arNum=n=>n.toLocaleString('ar-SA',{maximumFractionDigits:1});
 function rateChip(cid){const r=ratingOf(cid);return r?`<span class="rate-chip">★ ${arNum(r.avg)} <small style="color:var(--muted);font-weight:400">(${arNum(r.n)})</small></span>`:'';}
 const ago=t=>{const s=(Date.now()-t)/1000,rtf=new Intl.RelativeTimeFormat('ar',{numeric:'auto'});if(s<60)return 'الآن';if(s<3600)return rtf.format(-Math.round(s/60),'minute');if(s<86400)return rtf.format(-Math.round(s/3600),'hour');if(s<2592000)return rtf.format(-Math.round(s/86400),'day');return new Date(t).toLocaleDateString('ar-SA')};
 function commHTML(c){
   if(!LIVE.db){
-    return LIVE.failed?`<div class="empty"><b>تجارب الزوار تظهر في رابط الموقع</b>افتح الموقع من رابطه عشان تشوف تعليقات الزوار وصورهم وتضيف تجربتك.</div>`:`<p class="state">جاري التحميل…</p>`;
+    return LIVE.failed?`<div class="empty"><b>تجارب الزوار تظهر في رابط الموقع</b>افتح الموقع من رابطه لتشاهد تعليقات الزوار وصورهم وتضيف تجربتك.</div>`:`<p class="state">جاري التحميل…</p>`;
   }
   const list=LIVE.posts.filter(p=>p.city===c.id).sort((a,b)=>b.at-a.at);
   const r=ratingOf(c.id); const photos=list.filter(p=>p.pic);
   const canPost=LIVE.uid&&LIVE.canWrite!==false;
-  let h=LIVE.local?`<p class="state">تجاربك تنحفظ على جهازك في هذي النسخة.</p>`:'';
-  h+=`<div class="card pad comm-sum">${r?`<span class="score">${arNum(r.avg)}</span><div><div class="stars">${starStr(r.avg)}</div><small class="state">من ${arNum(r.n)} ${r.n>10?'تجربة':'تجارب'}</small></div>`:`<div><b>ما فيه تجارب للحين</b><div class="state">كن أول من يشارك تجربته في ${c.name}.</div></div>`}</div>`;
+  let h=LIVE.local?`<p class="state">تجاربك تُحفظ على جهازك في هذه النسخة.</p>`:'';
+  h+=`<div class="card pad comm-sum">${r?`<span class="score">${arNum(r.avg)}</span><div><div class="stars">${starStr(r.avg)}</div><small class="state">من ${arNum(r.n)} ${r.n>10?'تجربة':'تجارب'}</small></div>`:`<div><b>لا توجد تجارب بعد</b><div class="state">كن أول من يشارك تجربته في ${c.name}.</div></div>`}</div>`;
   if(canPost){
     h+=`<form class="card compose" id="cform">
       <div class="kinds"><button type="button" class="chip" data-kind="review" aria-pressed="${draft.kind==='review'}">انطباع وتعليق</button><button type="button" class="chip" data-kind="tip" aria-pressed="${draft.kind==='tip'}">ملاحظة ونصيحة</button></div>
       ${draft.kind==='review'?`<div class="moods" role="group" aria-label="انطباعك">${MOODS.map(([v,t])=>`<button type="button" class="mood" data-rate="${v}" aria-pressed="${draft.rating===v}"><b>${'★'.repeat(v)}</b>${t}</button>`).join('')}</div>`:''}
-      <textarea id="ctext" maxlength="600" placeholder="${draft.kind==='tip'?'مثال: الزحمة أقل الصباح، وخذوا جاكيت لأن الجو يبرد…':'وش أكثر شي عجبك في '+c.name+'؟'}" aria-label="نص التجربة"></textarea>
+      <textarea id="ctext" maxlength="600" placeholder="${draft.kind==='tip'?'مثال: الزحام أقل في الصباح، وخذوا معطفًا لأن الجو يبرد…':'ما أكثر شيء أعجبك في '+c.name+'؟'}" aria-label="نص التجربة"></textarea>
       <div class="photo-pick"><label class="btn ghost" for="cphoto">${ic('plus')} أضف صورة</label><input id="cphoto" type="file" accept="image/*">${draft.preview?`<img class="thumb" src="${draft.preview}" alt="الصورة المختارة"><button type="button" class="x" id="cphotoX" aria-label="إزالة الصورة">${ic('x')}</button>`:''}
         <button class="btn pri" type="submit" style="margin-inline-start:auto" ${draft.busy?'disabled':''}>${draft.busy?'جاري النشر…':'انشر'}</button></div>
     </form>`;
   } else if(LIVE.ready){
-    h+=`<p class="state">تقدر تقرأ تجارب الزوار، والمشاركة متاحة لأعضاء الموقع.</p>`;
+    h+=`<p class="state">يمكنك قراءة تجارب الزوار، والمشاركة متاحة لأعضاء الموقع.</p>`;
   }
   if(photos.length) h+=`<div><h3 style="font-size:16px;margin:4px 0 8px">صور الزوار</h3><div class="gallery">${photos.slice(0,12).map(p=>`<button type="button" data-lb="${esc(p.uid)}/${esc(p.pic)}" aria-label="عرض الصورة"><img data-pic="${esc(p.uid)}/${esc(p.pic)}" alt="صورة من زائر"></button>`).join('')}</div></div>`;
   if(!LIVE.ready && !LIVE.timedOut) h+=`<p class="state">جاري تحميل التجارب…</p>`;
-  if(LIVE.timedOut && !LIVE.ready) h+=`<p class="state">ما قدرنا نوصل للتجارب الحين، جرّب بعد شوي.</p>`;
+  if(LIVE.timedOut && !LIVE.ready) h+=`<p class="state">تعذّر الوصول إلى التجارب الآن، حاول بعد قليل.</p>`;
   h+=list.map(p=>{const pr=LIVE.names[p.uid]||{};const mine=p.uid===LIVE.uid;
     return `<article class="card post"><div class="post-h">${pr.avatarUrl?`<img src="${esc(pr.avatarUrl)}" alt="">`:''}<div><b>${esc(pr.name||(mine?'أنت':'زائر'))}</b><small>${ago(p.at)}</small></div>${p.kind==='tip'?'<span class="tag tip" style="margin-inline-start:auto">ملاحظة</span>':p.rating?`<span class="stars">${'★'.repeat(p.rating)}</span>`:''}</div>
     ${p.text?`<p>${esc(p.text)}</p>`:''}${p.pic?`<img class="pimg" data-pic="${esc(p.uid)}/${esc(p.pic)}" data-lb="${esc(p.uid)}/${esc(p.pic)}" alt="صورة من زائر">`:''}
@@ -1536,17 +1574,17 @@ async function submitPost(cid){
     if(draft.kind==='review') item.rating=draft.rating;
     const items=[item,...myItems(LIVE.uid)].slice(0,60);
     await saveItems(LIVE.uid,items);
-    draft={rating:5,kind:draft.kind,file:null,preview:null,busy:false}; refreshComm(); const t=$('#ctext'); if(t) t.value=''; toast('انتشرت تجربتك، شكرًا لك ✓');
+    draft={rating:5,kind:draft.kind,file:null,preview:null,busy:false}; refreshComm(); const t=$('#ctext'); if(t) t.value=''; toast('نُشرت تجربتك، شكرًا لك ✓');
   }catch(e){
     draft.busy=false; refreshComm(); const t=$('#ctext'); if(t) t.value=text;
-    const c=e&&e.code; if(c==='invalid_argument'){LIVE.canWrite=false;refreshComm();toast('ما تقدر تنشر هنا، المشاركة لأعضاء الموقع');}
-    else if(c==='too_large') toast('الصورة كبيرة، جرّب صورة أصغر'); else if(c==='unsupported_type') toast('نوع الصورة غير مدعوم'); else if(c==='quota_exceeded'||c==='quota_or_state') toast('امتلأت مساحة الموقع، ما نقدر نضيف الحين'); else if(c==='not_granted') toast('رفع الصور غير متاح لك'); else if(c==='denied') toast('المشاركة مقفلة حاليًا، جرّب بعدين'); else toast('ما انتشرت، حاول مرة ثانية');
+    const c=e&&e.code; if(c==='invalid_argument'){LIVE.canWrite=false;refreshComm();toast('لا يمكنك النشر هنا، المشاركة لأعضاء الموقع');}
+    else if(c==='too_large') toast('الصورة كبيرة، جرّب صورة أصغر'); else if(c==='unsupported_type') toast('نوع الصورة غير مدعوم'); else if(c==='quota_exceeded'||c==='quota_or_state') toast('امتلأت مساحة الموقع، لا يمكن الإضافة الآن'); else if(c==='not_granted') toast('رفع الصور غير متاح لك'); else if(c==='denied') toast('المشاركة مغلقة حاليًا، حاول لاحقًا'); else toast('لم تُنشر، حاول مرة أخرى');
   }
 }
 async function deletePost(uid,id){
   const items=LIVE.posts.filter(p=>p.uid===uid&&p.id!==id).map(({uid,...r})=>r);
   const old=LIVE.posts.find(p=>p.uid===uid&&p.id===id);
-  try{ await saveItems(uid,items); if(old&&old.pic){ try{ await LIVE.db.doc('posts/'+uid+'/pics/'+old.pic).delete(); }catch(_){} } toast('انحذفت'); }catch(_){ toast('ما قدرنا نحذفها'); }
+  try{ await saveItems(uid,items); if(old&&old.pic){ try{ await LIVE.db.doc('posts/'+uid+'/pics/'+old.pic).delete(); }catch(_){} } toast('حُذفت'); }catch(_){ toast('تعذّر حذفها'); }
 }
 
 /* ---------- real map (GitHub version: MapLibre + OpenFreeMap + Esri + AWS terrain) ---------- */
@@ -1556,7 +1594,7 @@ const gmq=(n,c)=>'https://www.google.com/maps/search/?api=1&query='+encodeURICom
 const gmdir=(lon,lat)=>'https://www.google.com/maps/dir/?api=1&destination='+lat+','+lon;
 let GL=(()=>{ if(!GH||typeof maplibregl==='undefined') return false; try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'));}catch(_){return false;} })();
 let MAPS=[]; const MV={home:null,detail:null,pin:null,game:null};
-const ML_LOCALE={'NavigationControl.ZoomIn':'تكبير','NavigationControl.ZoomOut':'تصغير','NavigationControl.ResetBearing':'رجّع الاتجاه للشمال','GeolocateControl.FindMyLocation':'موقعي','GeolocateControl.LocationNotAvailable':'الموقع غير متاح','FullscreenControl.Enter':'ملء الشاشة','FullscreenControl.Exit':'خروج من ملء الشاشة','AttributionControl.ToggleAttribution':'المصادر','CooperativeGesturesHandler.WindowsHelpText':'استخدم Ctrl مع عجلة الماوس للتكبير','CooperativeGesturesHandler.MacHelpText':'استخدم ⌘ مع عجلة الماوس للتكبير','CooperativeGesturesHandler.MobileHelpText':'استخدم إصبعين لتحريك الخريطة'};
+const ML_LOCALE={'NavigationControl.ZoomIn':'تكبير','NavigationControl.ZoomOut':'تصغير','NavigationControl.ResetBearing':'أعد الاتجاه إلى الشمال','GeolocateControl.FindMyLocation':'موقعي','GeolocateControl.LocationNotAvailable':'الموقع غير متاح','FullscreenControl.Enter':'ملء الشاشة','FullscreenControl.Exit':'خروج من ملء الشاشة','AttributionControl.ToggleAttribution':'المصادر','CooperativeGesturesHandler.WindowsHelpText':'استخدم Ctrl مع عجلة الماوس للتكبير','CooperativeGesturesHandler.MacHelpText':'استخدم ⌘ مع عجلة الماوس للتكبير','CooperativeGesturesHandler.MobileHelpText':'استخدم إصبعين لتحريك الخريطة'};
 if(GL){ try{ maplibregl.setRTLTextPlugin('https://unpkg.com/@mapbox/mapbox-gl-rtl-text@0.2.3/mapbox-gl-rtl-text.min.js',true); }catch(_){} }
 function setSat(map,on){ if(map.getLayer('sat')) map.setLayoutProperty('sat','visibility',on?'visible':'none'); }
 function set3D(map,on){ try{ map.setTerrain(on?{source:'dem',exaggeration:1.5}:null); }catch(_){} map.easeTo({pitch:on?60:0,bearing:on?map.getBearing():0,duration:900}); }
@@ -1605,7 +1643,7 @@ function pickCity(id){
 }
 function dropPin(map,lon,lat,name){
   if(MV.pin) MV.pin.remove();
-  const pop=new maplibregl.Popup({offset:28,closeButton:true,maxWidth:'260px'}).setDOMContent((()=>{const d=document.createElement('div');d.className='mpop';d.innerHTML=`<b></b><div><a target="_blank" rel="noopener" href="${gmq(lat+','+lon)}">افتح في قوقل ماب</a><a target="_blank" rel="noopener" href="${gmdir(lon,lat)}">الاتجاهات</a></div>`;d.querySelector('b').textContent=name;return d;})());
+  const pop=new maplibregl.Popup({offset:28,closeButton:true,maxWidth:'260px'}).setDOMContent((()=>{const d=document.createElement('div');d.className='mpop';d.innerHTML=`<b></b><div><a target="_blank" rel="noopener" href="${gmq(lat+','+lon)}">افتح في خرائط قوقل</a><a target="_blank" rel="noopener" href="${gmdir(lon,lat)}">الاتجاهات</a></div>`;d.querySelector('b').textContent=name;return d;})());
   MV.pin=new maplibregl.Marker({color:'#D0645A'}).setLngLat([lon,lat]).setPopup(pop).addTo(map); MV.pin.togglePopup();
   map.flyTo({center:[lon,lat],zoom:16.2,pitch:62,bearing:map.getBearing()||-20,duration:3000,essential:true});
 }
@@ -1624,9 +1662,9 @@ async function geoPlace(cid,idx){
   toast('نبحث عن «'+p.n+'» في الخريطة…');
   try{
     let r=await geocode(p.n,LL[cid]); if(!r.length) r=await geocode(p.n+' '+c.name);
-    if(!r.length){ toast('ما لقيناه بالخريطة، افتحه في قوقل ماب'); return; }
+    if(!r.length){ toast('لم نجده على الخريطة، افتحه في خرائط قوقل'); return; }
     dropPin(MV.detail,r[0].lon,r[0].lat,p.n);
-  }catch(_){ toast('ما قدرنا نبحث الحين، جرّب بعد شوي'); }
+  }catch(_){ toast('تعذّر البحث الآن، حاول بعد قليل'); }
 }
 let msT=0;
 function mapSearch(q){
@@ -1636,8 +1674,8 @@ function mapSearch(q){
   box.innerHTML=loc.join('')+`<p class="state">نبحث في الخريطة…</p>`; box.hidden=false;
   msT=setTimeout(async()=>{
     try{ const r=await geocode(q,null,6); if($('#mq')?.value.trim()!==q) return;
-      box.innerHTML=loc.join('')+(r.length?r.map(x=>`<button type="button" data-ll="${x.lon},${x.lat}" data-n="${esc(x.n)}">${ic('pin')}<span>${esc(x.n)}</span><small>${esc(x.d)}</small></button>`).join(''):(loc.length?'':`<p class="state">ما فيه نتائج</p>`));
-    }catch(_){ box.innerHTML=loc.join('')+`<p class="state">البحث غير متاح الحين</p>`; }
+      box.innerHTML=loc.join('')+(r.length?r.map(x=>`<button type="button" data-ll="${x.lon},${x.lat}" data-n="${esc(x.n)}">${ic('pin')}<span>${esc(x.n)}</span><small>${esc(x.d)}</small></button>`).join(''):(loc.length?'':`<p class="state">لا توجد نتائج</p>`));
+    }catch(_){ box.innerHTML=loc.join('')+`<p class="state">البحث غير متاح الآن</p>`; }
   },550);
 }
 function initMaps(){
@@ -1685,7 +1723,7 @@ function localDB(){
 
 /* ---------- ideas: activities, ready trips, travel info, weather ---------- */
 const ACTS=[
-  {k:'hike',t:'هايكنج وجبال',d:'قمم وضباب وجو بارد',ic:'mount',c:['abha','baha','taif','tabuk']},
+  {k:'hike',t:'مسارات جبلية',d:'قمم وضباب وجو بارد',ic:'mount',c:['abha','baha','taif','tabuk']},
   {k:'heritage',t:'تراث وتاريخ',d:'قرى طينية وآثار ومتاحف',ic:'castle',c:['alula','riyadh','ahsa','unaizah','madinah','jeddah']},
   {k:'desert',t:'صحراء ونجوم',d:'كثبان وتخييم وسماء صافية',ic:'dune',c:['alula','riyadh','tabuk','ahsa']},
   {k:'sea',t:'بحر وشواطئ',d:'كورنيش وغوص وغروب',ic:'wave',c:['jeddah','tabuk']},
@@ -1693,18 +1731,18 @@ const ACTS=[
 ];
 let selAct='hike';
 const actRes=()=>{const a=ACTS.find(x=>x.k===selAct);return a.c.map(id=>cityCard(byId[id])).join('');};
-const TRIPS=[['alula',3,'٣ أيام في العلا','آثار وصخور ونجوم'],['abha',2,'يومين في أبها','جبال وضباب وقرى'],['riyadh',3,'٣ أيام في الرياض','تراث وحداثة ومواسم'],['jeddah',2,'ويكند في جدة','البلد والكورنيش'],['ahsa',2,'يومين في الأحساء','نخيل وعيون وجبل القارة'],['taif',2,'يومين في الطائف','ورد وهدا وشفا']];
+const TRIPS=[['alula',3,'٣ أيام في العلا','آثار وصخور ونجوم'],['abha',2,'يومان في أبها','جبال وضباب وقرى'],['riyadh',3,'٣ أيام في الرياض','تراث وحداثة ومواسم'],['jeddah',2,'نهاية أسبوع في جدة','البلد والكورنيش'],['ahsa',2,'يومان في الأحساء','نخيل وعيون وجبل القارة'],['taif',2,'يومان في الطائف','ورد وهدا وشفا']];
 const FAQ=[
-  ['wallet','وش العملة؟','الريال السعودي، والدفع بالبطاقة والجوال منتشر في أغلب الأماكن.'],
+  ['wallet','ما العملة؟','الريال السعودي، والدفع بالبطاقة والجوال منتشر في أغلب الأماكن.'],
   ['route','كيف أتنقل بين المدن؟','الطيران الداخلي يربط أغلب المدن، وقطار الحرمين يربط مكة وجدة والمدينة، وقطار الشمال يربط الرياض بالقصيم وحائل والجوف. وداخل المدن السيارة أو تطبيقات التوصيل.'],
-  ['sun','متى أفضل وقت للسفر؟','الشتاء من نوفمبر إلى مارس أحلى وقت لأغلب المدن، والصيف وقت مدن الجنوب والمرتفعات مثل أبها والباحة والطائف.'],
-  ['user','وش ألبس؟','لبس محتشم ومريح في الأماكن العامة، وجاكيت لو رايح للجبال أو الصحراء بالليل.'],
+  ['sun','متى أفضل وقت للسفر؟','الشتاء من نوفمبر إلى مارس أفضل وقت لأغلب المدن، والصيف وقت مدن الجنوب والمرتفعات مثل أبها والباحة والطائف.'],
+  ['user','ماذا ألبس؟','لبس محتشم ومريح في الأماكن العامة، ومعطف إن كنت ذاهبًا إلى الجبال أو الصحراء ليلًا.'],
   ['bulb','رقم الطوارئ؟','٩١١ للطوارئ.'],
-  ['spark','وش أجهز قبل الرحلة؟','احجز المواقع المشهورة بدري مثل جولات العلا، وحمّل الخريطة، وخذ ماء وواقي شمس للجولات النهارية.']
+  ['spark','ماذا أجهّز قبل الرحلة؟','احجز المواقع المشهورة مبكرًا مثل جولات العلا، وحمّل الخريطة، وخذ ماء وواقي شمس للجولات النهارية.']
 ];
 function ideasHTML(){
   return `<section>
-    <div class="sec-h"><div><h2>وش تحب تسوي؟</h2><p>اختر اللي يعجبك ونطلع لك المدن المناسبة</p></div></div>
+    <div class="sec-h"><div><h2>ماذا تحب أن تفعل؟</h2><p>اختر ما يعجبك لنعرض لك المدن المناسبة</p></div></div>
     <div class="acts" id="acts">${ACTS.map(a=>`<button type="button" class="act" data-act="${a.k}" aria-pressed="${a.k===selAct}">${ic(a.ic)}<b>${a.t}</b><small>${a.d}</small></button>`).join('')}</div>
     <div class="grid" id="actres" style="margin-top:14px">${actRes()}</div>
   </section>
@@ -1713,9 +1751,31 @@ function ideasHTML(){
     <div class="trips">${TRIPS.map(([id,d,t,sub])=>`<button type="button" class="trip" data-plan="${id}" data-days="${d}"><i>${scene(byId[id],300,150)}</i><b>${t}</b><small>${sub}</small><span>${ic('route')} رتّبها لي</span></button>`).join('')}</div>
   </section>`;
 }
+/* ---------- guess the city ---------- */
+const GS={order:[],i:0,score:0,pick:null,opts:[],on:false};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function gsRound(){ const id=GS.order[GS.i]; GS.pick=null; GS.opts=shuf([id,...shuf(CITIES.map(c=>c.id).filter(x=>x!==id)).slice(0,3)]); }
+function gsStart(){ GS.order=shuf(CITIES.map(c=>c.id)).slice(0,5); GS.i=0; GS.score=0; GS.on=true; gsRound(); }
+function guessHTML(){
+  const best=store.get('gbest',0), N=GS.order.length; let b;
+  if(!GS.on) b=`<div class="gq-intro"><p>نعرض عليك صورة، وعليك أن تعرف المدينة. خمس صور في كل جولة.</p>${best?`<p class="note">أفضل نتيجة لك: ${arNum(best)} من ٥</p>`:''}<button type="button" class="btn pri" data-gs="start">${ic('spark')} ابدأ التحدي</button></div>`;
+  else if(GS.i>=N){ const sc=GS.score, msg=sc===N?'ممتاز! أنت خبير بمدن المملكة.':sc>=3?'أحسنت! معرفتك بالمدن جيدة.':'بداية طيبة، تصفّح المدن ثم حاول مرة أخرى.';
+    b=`<div class="gq-end"><span class="gq-score">${arNum(sc)} / ${arNum(N)}</span><p>${msg}</p><div class="row"><button type="button" class="btn pri" data-gs="start">${ic('shuffle')} جولة جديدة</button><a class="btn sec" href="#cities">${ic('grid')} تصفّح المدن</a></div></div>`; }
+  else { const id=GS.order[GS.i], c=byId[id], done=!!GS.pick, right=GS.pick===id;
+    b=`<div class="gq-art">${scene(c,640,360).replace(/aria-label="[^"]*"/,'aria-label="صورة مدينة سعودية"')}<span class="gq-n">${arNum(GS.i+1)} / ${arNum(N)}</span></div>
+    <div class="gq-b"><div class="gq-opts">${GS.opts.map(o=>`<button type="button" class="gq-opt${done&&o===id?' ok':''}${done&&o===GS.pick&&!right?' bad':''}" data-gs="pick" data-id="${o}" ${done?'disabled':''}>${byId[o].name}</button>`).join('')}</div>
+    ${done?`<div class="gq-fb"><p><b>${right?'إجابة صحيحة!':'هذه '+c.name+'.'}</b> ${c.fact}</p><button type="button" class="btn pri" data-gs="next">${GS.i+1>=N?'عرض النتيجة':'الصورة التالية'}</button></div>`:''}</div>`; }
+  return `<section id="guess"><div class="sec-h"><div><h2>خمّن المدينة</h2><p>اختبر معرفتك بمدن المملكة من صورها</p></div></div><div class="card gq">${b}</div></section>`;
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-gs]'); if(!b) return; const a=b.dataset.gs;
+  if(a==='start') gsStart();
+  else if(a==='pick'){ if(GS.pick) return; GS.pick=b.dataset.id; if(GS.pick===GS.order[GS.i]) GS.score++; }
+  else if(a==='next'){ GS.i++; if(GS.i>=GS.order.length){ if(GS.score>store.get('gbest',0)) store.set('gbest',GS.score); } else gsRound(); }
+  const sec=$('#guess'); if(sec) sec.outerHTML=guessHTML(); });
+
 function faqHTML(){
   return `<section>
-    <div class="sec-h"><div><h2>قبل لا تسافر</h2><p>معلومات سريعة تفيدك في رحلتك</p></div></div>
+    <div class="sec-h"><div><h2>قبل أن تسافر</h2><p>معلومات سريعة تفيدك في رحلتك</p></div></div>
     <div class="faq">${FAQ.map(([i,q,a])=>`<details><summary>${ic(i)}${q}</summary><p>${a}</p></details>`).join('')}</div>
   </section>`;
 }
@@ -1728,7 +1788,7 @@ async function loadWx(){
     const n=v=>Math.round(v).toLocaleString('ar-SA');
     const days=j.daily.time.slice(1,4).map((t,i)=>`<div><b>${new Date(t+'T12:00').toLocaleDateString('ar-SA',{weekday:'long'})}</b>${n(j.daily.temperature_2m_max[i+1])}° / ${n(j.daily.temperature_2m_min[i+1])}°<br><small>${WXT(j.daily.weather_code[i+1])}</small></div>`).join('');
     $('#wxb').innerHTML=`<div class="wx-now"><b>${n(j.current.temperature_2m)}°</b><span>${WXT(j.current.weather_code)}<br>اليوم ${n(j.daily.temperature_2m_max[0])}° / ${n(j.daily.temperature_2m_min[0])}°</span></div><div class="wx-days">${days}</div>`;
-  }catch(_){ const b=$('#wxb'); if(b) b.innerHTML='<p class="note">ما قدرنا نجيب الطقس الحين.</p>'; }
+  }catch(_){ const b=$('#wxb'); if(b) b.innerHTML='<p class="note">تعذّر جلب حالة الطقس الآن.</p>'; }
 }
 
 
@@ -1742,7 +1802,7 @@ const XP=[
  ['nature','riyadh','حافة العالم',45.99,24.95],['nature','alula','جبل الفيل',38.065,26.665],['nature','tabuk','وادي الديسة',36.47,27.6],['nature','tabuk','جبل اللوز',35.8,28.65],
  ['nature','abha','السودة',42.37,18.27],['nature','taif','الهدا',40.29,21.37],['nature','baha','غابة رغدان',41.44,20.03],['nature','ahsa','جبل القارة',49.66,25.41],
  ['nature','jeddah','كورنيش جدة',39.11,21.6],['nature',null,'جزر فرسان',41.95,16.73,'جزر في البحر الأحمر بشواطئ هادئة وشعاب مرجانية وطيور مهاجرة.'],
- ['nature',null,'شاطئ نصف القمر',50.03,26.0,'شاطئ هادئ على الخليج العربي قرب الخبر، حلو للسباحة والتخييم.'],['nature','unaizah','نفود الغضا',43.95,26.15]
+ ['nature',null,'شاطئ نصف القمر',50.03,26.0,'شاطئ هادئ على الخليج العربي قرب الخبر، مناسب للسباحة والتخييم.'],['nature','unaizah','نفود الغضا',43.95,26.15]
 ];
 let xCats={heritage:true,nature:true,city:true}, xSel=null;
 const xy=(lon,lat)=>[46.2104*lon-1584.449,-50.75626*lat+1643.970];
@@ -1767,7 +1827,7 @@ function xRelax(){
 function xmapHTML(){
   XPTS=xPoints();
   return `<section class="xmap" id="xmap">
-    <div class="xm-h"><h2>استكشف الخريطة التفاعلية</h2><p>اضغط على أي علامة وتطلع لك تفاصيل المكان</p></div>
+    <div class="xm-h"><h2>استكشف الخريطة التفاعلية</h2><p>اضغط على أي علامة لتظهر لك تفاصيل المكان</p></div>
     <div class="xm-cats">${Object.entries(XC).map(([k,[t,col,i]])=>`<button type="button" class="xm-cat" data-xcat="${k}" aria-pressed="${xCats[k]}" style="--c:${col}">${ic(i)}${t}</button>`).join('')}</div>
     <div class="xm-stage" id="xstage">
       <svg viewBox="0 0 1000 836" aria-hidden="true"><path class="xm-land" d="${MAP.path}"/><text class="xm-sea" x="70" y="500" text-anchor="middle" transform="rotate(54 70 500)">البحر الأحمر</text><text class="xm-sea" x="835" y="250" text-anchor="middle">الخليج العربي</text></svg>
@@ -1782,7 +1842,7 @@ function xShow(id){
   const box=$('#xcard'); if(!box) return; const p=XPTS.find(x=>x.id===id); if(!p){ box.innerHTML=''; return; }
   const [t,col]=XC[p.cat]; const c=p.city&&byId[p.city];
   box.innerHTML=`<div class="xm-card" style="--c:${col}"><button type="button" class="x" data-xclose aria-label="إغلاق">${ic('x')}</button><span class="k">${t}${c&&p.cat!=='city'?' · '+c.name:''}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p>
-    <div class="row">${c?`<a class="btn pri" href="#${c.id}">${p.cat==='city'?'استكشف '+c.name:'صفحة '+c.name} ${ic('fwd')}</a>`:''}<a class="btn ghost" target="_blank" rel="noopener" href="${gmq(p.n,c?c.name:'')}">${ic('route')} قوقل ماب</a></div></div>`;
+    <div class="row">${c?`<a class="btn pri" href="#${c.id}">${p.cat==='city'?'استكشف '+c.name:'صفحة '+c.name} ${ic('fwd')}</a>`:''}<a class="btn ghost" target="_blank" rel="noopener" href="${gmq(p.n,c?c.name:'')}">${ic('route')} خرائط قوقل</a></div></div>`;
 }
 addEventListener('resize',()=>{ clearTimeout(xRelax.t); xRelax.t=setTimeout(xRelax,150); });
 
@@ -1792,7 +1852,7 @@ const TREES={
   talh:{n:'الطلح',d:'شجرة صحراوية بتاج يشبه المظلة، تتحمل الجفاف وتعتمد عليها الإبل والنحل.',w:'الأودية والصحاري'},
   ghaf:{n:'الغاف',d:'دائمة الخضرة حتى في أشد الحر، جذورها عميقة جدًا وظلها واسع.',w:'المناطق الرملية في الشرق والوسط'},
   arar:{n:'العرعر',d:'شجرة جبلية دائمة الخضرة، تكوّن غابات كثيفة في جبال السروات.',w:'أبها والباحة والطائف'},
-  nakhl:{n:'النخلة',d:'شجرة مباركة ورمز للمملكة، ثمرها التمر وكل جزء منها له فايدة.',w:'الأحساء والقصيم والمدينة'},
+  nakhl:{n:'النخلة',d:'شجرة مباركة ورمز للمملكة، ثمرها التمر وكل جزء منها له فائدة.',w:'الأحساء والقصيم والمدينة'},
   arak:{n:'الأراك',d:'شجيرة دائمة الخضرة، منها يُؤخذ المسواك، وثمرها حبوب صغيرة حمراء.',w:'الأودية والسواحل'}
 };
 function treeG(t,s){
@@ -1811,7 +1871,7 @@ let envTab='forest', selTree='sidr', wildF='all', plantBusy=false;
 const STAGES=[[0,'صحراء تنتظر أول شجرة'],[1,'بداية الخضرة'],[10,'واحة صغيرة'],[30,'غابة تكبر'],[60,'غابة كاملة']];
 const stageOf=n=>{ let i=0; STAGES.forEach((s,k)=>{ if(n>=s[0]) i=k; }); return i; };
 const nAr=n=>Number(n).toLocaleString('ar-SA');
-const treesW=n=>n===1?'شجرة وحدة':n===2?'شجرتين':n<=10?nAr(n)+' شجرات':nAr(n)+' شجرة';
+const treesW=n=>n===1?'شجرة واحدة':n===2?'شجرتين':n<=10?nAr(n)+' شجرات':nAr(n)+' شجرة';
 function forestSVG(trees,small){
   const n=trees.length, st=stageOf(n);
   const ground=['#E9CC93','#E3CD8E','#D3C981','#BFC774','#A9C066'][st];
@@ -1837,18 +1897,18 @@ function forestStats(){
   const n=FOREST.trees.length, st=stageOf(n), next=STAGES[st+1];
   const people=new Set(FOREST.trees.map(t=>t.uid)).size, mineN=FOREST.trees.filter(t=>t.uid===LIVE.uid).length;
   const prog=next?Math.round((n-STAGES[st][0])/(next[0]-STAGES[st][0])*100):100;
-  return `<div class="fstats"><div><b>${nAr(n)}</b><span>شجرة انزرعت</span></div><div><b>${nAr(people)}</b><span>شخص زرع</span></div><div><b>${nAr(mineN)}</b><span>شجراتك</span></div></div>
-    <div class="fstage"><div class="row"><b>${STAGES[st][1]}</b>${next?`<span>${treesW(next[0]-n)} وتصير «${next[1]}»</span>`:'<span>وصلنا للغابة الكاملة 🎉</span>'}</div><div class="bar"><i style="width:${prog}%"></i></div></div>`;
+  return `<div class="fstats"><div><b>${nAr(n)}</b><span>شجرة زُرعت</span></div><div><b>${nAr(people)}</b><span>شخص زرع</span></div><div><b>${nAr(mineN)}</b><span>شجراتك</span></div></div>
+    <div class="fstage"><div class="row"><b>${STAGES[st][1]}</b>${next?`<span>${treesW(next[0]-n)} وتصبح «${next[1]}»</span>`:'<span>وصلنا إلى الغابة الكاملة 🎉</span>'}</div><div class="bar"><i style="width:${prog}%"></i></div></div>`;
 }
 const MAXT=200;
 function plantPanel(){
   const mineN=FOREST.trees.filter(t=>t.uid===LIVE.uid).length, T=TREES[selTree];
   let foot;
-  if(LIVE.failed||(!LIVE.db&&LIVE.timedOut)) foot=`<p class="note">الزراعة غير متاحة الحين.</p>`;
+  if(LIVE.failed||(!LIVE.db&&LIVE.timedOut)) foot=`<p class="note">الزراعة غير متاحة الآن.</p>`;
   else if(!LIVE.db||!FOREST.ready) foot=`<p class="note">جاري تجهيز الغابة…</p>`;
-  else if(LIVE.canWrite===false) foot=`<p class="note">الزراعة متاحة لأعضاء الموقع، وتقدر تتفرج على الغابة.</p>`;
+  else if(LIVE.canWrite===false) foot=`<p class="note">الزراعة متاحة لأعضاء الموقع، ويمكنك مشاهدة الغابة.</p>`;
   else if(mineN>=MAXT) foot=`<p class="note">زرعت ${nAr(MAXT)} شجرات، شكرًا لك 💚</p>`;
-  else foot=`<div class="plant-row"><input id="pname" maxlength="24" placeholder="اسمك (اختياري)" value="${esc(store.get('pname',''))}" aria-label="اسمك"><button type="button" class="btn pri" id="plantBtn" ${plantBusy?'disabled':''}>${plantBusy?'نزرعها…':'🌱 ازرعها'}</button></div><p class="note" style="margin:8px 0 0">تقدر تزرع لين ${nAr(MAXT)} شجرات${mineN?`، وزرعت ${treesW(mineN)}`:''}.</p>`;
+  else foot=`<div class="plant-row"><input id="pname" maxlength="24" placeholder="اسمك (اختياري)" value="${esc(store.get('pname',''))}" aria-label="اسمك"><button type="button" class="btn pri" id="plantBtn" ${plantBusy?'disabled':''}>${plantBusy?'جارٍ زرعها…':'🌱 ازرعها'}</button></div><p class="note" style="margin:8px 0 0">يمكنك زراعة حتى ${nAr(MAXT)} شجرات${mineN?`، وزرعت ${treesW(mineN)}`:''}.</p>`;
   return `<h2>${ic('leaf')} اختر شجرتك</h2>
     <div class="tree-opts">${Object.entries(TREES).map(([k,v])=>`<button type="button" class="topt${TPHOTO_URL[k]?' ph':''}" data-tree="${k}" aria-pressed="${k===selTree}">${TPHOTO_URL[k]?`<img src="${TPHOTO_URL[k]}" alt="">`:`<svg viewBox="-55 -118 110 126">${treeG(k,1)}</svg>`}<span>${v.n}</span></button>`).join('')}</div>
     <div class="tinfo">${TPHOTO_URL[selTree]?`<img src="${TPHOTO_URL[selTree]}" alt="${T.n}">`:''}<b>${T.n}</b><p>${T.d}</p><small>${ic('pin')} ${T.w}</small></div>${foot}`;
@@ -1870,24 +1930,24 @@ async function plantTree(){
   try{
     const item={id:Math.random().toString(36).slice(2,10),t:selTree,n:name,at:Date.now()};
     await LIVE.db.doc('forest/'+LIVE.uid).set({trees:[...mine,item]});
-    FOREST.fresh=item.id; toast('انزرعت شجرتك في غابة موطن 🌱');
-  }catch(e){ const c=e&&e.code; if(c==='invalid_argument'||c==='not_granted'){LIVE.canWrite=false;} toast('ما انزرعت، حاول مرة ثانية'); }
+    FOREST.fresh=item.id; toast('زُرعت شجرتك في غابة موطن 🌱');
+  }catch(e){ const c=e&&e.code; if(c==='invalid_argument'||c==='not_granted'){LIVE.canWrite=false;} toast('لم تُزرع، حاول مرة أخرى'); }
   plantBusy=false; refreshForest();
   const sc=$('#fscene'); if(sc) sc.scrollIntoView({behavior:'smooth',block:'center'});
 }
 const WILD=[
-  {n:'النمر العربي',e:'🐆',ty:'animal',st:['مهدد بشدة','cr'],c:['alula','abha','taif'],d:'أندر قطط العالم، يعيش في جبال الحجاز والسروات.',f:'فيه برنامج في العلا لإكثاره وإعادته للطبيعة.'},
-  {n:'المها العربي',e:'🦌',ty:'animal',st:['معرّض للخطر','vu'],c:['riyadh'],d:'ظبي أبيض بقرون طويلة مستقيمة، يتحمل العطش في قلب الصحراء.',f:'انقرض من البرية ثم رجع بإعادة التوطين في المحميات مثل عروق بني معارض.'},
-  {n:'الوعل النوبي',e:'🐐',ty:'animal',st:['معرّض للخطر','vu'],c:['tabuk','alula'],d:'ماعز جبلي بقرون مقوسة كبيرة، يتسلق الصخور بخفة.',f:'قرونه تكبر طول حياته، ومنها يُعرف عمره تقريبًا.'},
-  {n:'غزال الريم',e:'🦌',ty:'animal',st:['معرّض للخطر','vu'],c:['riyadh','unaizah'],d:'غزال الرمال، لونه فاتح يشبه لون الكثبان.',f:'يقدر يعيش فترات طويلة بدون شرب ماء.'},
-  {n:'قرود البابون',e:'🐒',ty:'animal',st:['آمن','lc'],c:['abha','baha','taif'],d:'تعيش في مجموعات كبيرة في جبال الجنوب والطائف.',f:'لا تطعمها، الأكل يغيّر سلوكها ويقرّبها من الناس.'},
-  {n:'الحبارى',e:'🐦',ty:'bird',st:['معرّض للخطر','vu'],c:['riyadh','unaizah'],d:'طائر صحراوي يمشي أكثر مما يطير، ولونه يتخفى بين الرمال.',f:'تشتهر بعروضها في موسم التزاوج لما ينفش الذكر ريشه.'},
+  {n:'النمر العربي',e:'🐆',ty:'animal',st:['مهدد بشدة','cr'],c:['alula','abha','taif'],d:'أندر قطط العالم، يعيش في جبال الحجاز والسروات.',f:'يوجد برنامج في العلا لإكثاره وإعادته للطبيعة.'},
+  {n:'المها العربي',e:'🦌',ty:'animal',st:['معرّض للخطر','vu'],c:['riyadh'],d:'ظبي أبيض بقرون طويلة مستقيمة، يتحمل العطش في قلب الصحراء.',f:'انقرض من البرية ثم عاد بإعادة التوطين في المحميات مثل عروق بني معارض.'},
+  {n:'الوعل النوبي',e:'🐐',ty:'animal',st:['معرّض للخطر','vu'],c:['tabuk','alula'],d:'ماعز جبلي بقرون مقوسة كبيرة، يتسلق الصخور بخفة.',f:'قرونه تنمو طوال حياته، ومنها يُعرف عمره تقريبًا.'},
+  {n:'غزال الريم',e:'🦌',ty:'animal',st:['معرّض للخطر','vu'],c:['riyadh','unaizah'],d:'غزال الرمال، لونه فاتح يشبه لون الكثبان.',f:'يستطيع العيش فترات طويلة دون شرب الماء.'},
+  {n:'قرود البابون',e:'🐒',ty:'animal',st:['آمن','lc'],c:['abha','baha','taif'],d:'تعيش في مجموعات كبيرة في جبال الجنوب والطائف.',f:'لا تطعمها، فالطعام يغيّر سلوكها ويقرّبها من الناس.'},
+  {n:'الحبارى',e:'🐦',ty:'bird',st:['معرّض للخطر','vu'],c:['riyadh','unaizah'],d:'طائر صحراوي يمشي أكثر مما يطير، ولونه يتخفى بين الرمال.',f:'تشتهر بعروضها في موسم التزاوج حين ينفش الذكر ريشه.'},
   {n:'الصقر الحر',e:'🦅',ty:'bird',st:['مهدد','en'],c:['riyadh'],d:'من أشهر صقور الصيد، وجزء من تراث الصقارة.',f:'الصقارة مسجلة في قائمة اليونسكو للتراث غير المادي.'},
-  {n:'السلحفاة الخضراء',e:'🐢',ty:'sea',st:['مهددة','en'],c:['jeddah'],d:'تعيش في البحر الأحمر وترجع للشاطئ عشان تبيض.',f:'الأنثى ترجع غالبًا لنفس الشاطئ اللي فقست فيه.'},
+  {n:'السلحفاة الخضراء',e:'🐢',ty:'sea',st:['مهددة','en'],c:['jeddah'],d:'تعيش في البحر الأحمر وتعود إلى الشاطئ لتبيض.',f:'الأنثى تعود غالبًا إلى الشاطئ نفسه الذي فقست فيه.'},
   {n:'القرش الحوتي',e:'🦈',ty:'sea',st:['مهدد','en'],c:['jeddah'],d:'أكبر سمكة في العالم، لطيف ويتغذى على العوالق.',f:'يمر على سواحل البحر الأحمر قرب الليث.'},
-  {n:'الشعاب المرجانية',e:'🪸',ty:'sea',st:null,c:['jeddah'],d:'كائنات حية تبني بيوت ملونة لآلاف الأسماك.',f:'شعاب البحر الأحمر من أكثرها تحمّلًا للحرارة في العالم.'},
-  {n:'الخزامى',e:'💜',ty:'plant',st:null,c:['riyadh','unaizah'],d:'نبات عطري بزهور بنفسجية يغطي الروضات بعد المطر.',f:'يزهر في الربيع ويعطي الصحراء ريحة حلوة.'},
-  {n:'العرفج',e:'🌼',ty:'plant',st:null,c:['unaizah','riyadh','ahsa'],d:'شجيرة صحراوية بزهور صفراء صغيرة.',f:'اخضراره علامة عند أهل البادية إن المطر نزل.'}
+  {n:'الشعاب المرجانية',e:'🪸',ty:'sea',st:null,c:['jeddah'],d:'كائنات حية تبني بيوتًا ملونة لآلاف الأسماك.',f:'شعاب البحر الأحمر من أكثرها تحمّلًا للحرارة في العالم.'},
+  {n:'الخزامى',e:'💜',ty:'plant',st:null,c:['riyadh','unaizah'],d:'نبات عطري بزهور بنفسجية يغطي الروضات بعد المطر.',f:'يزهر في الربيع ويمنح الصحراء رائحة زكية.'},
+  {n:'العرفج',e:'🌼',ty:'plant',st:null,c:['unaizah','riyadh','ahsa'],d:'شجيرة صحراوية بزهور صفراء صغيرة.',f:'اخضراره علامة عند أهل البادية على نزول المطر.'}
 ];
 const WTY={all:'الكل',animal:'حيوانات',bird:'طيور',sea:'بحرية',plant:'نباتات'};
 function wildList(){ const l=WILD.filter(w=>wildF==='all'||w.ty===wildF); return l.map(w=>{ const ph=WPHOTO_URL[w.n]; return `<article class="card wcard${ph?' has-ph':''}">
@@ -1897,17 +1957,17 @@ function wildList(){ const l=WILD.filter(w=>wildF==='all'||w.ty===wildF); return
   <div class="wwhere">${ic('pin')} ${w.c.map(id=>`<a href="#${id}">${byId[id].name}</a>`).join('، ')}</div></article>`; }).join(''); }
 function envScreen(){
   return `<div class="screen">
-  <section class="env-hero"${WPHOTO_URL['المها العربي']?` style="--ph:url(${WPHOTO_URL['المها العربي']})"`:''}><div><h1>${GAMEONLY?'رحلة الزراعة 🌱':'بيئتنا'}</h1><p>${GAMEONLY?'سوّ شخصيتك، واختر مكان حقيقي في السعودية يحتاج تشجير، وانزل له بالقمر الصناعي وازرع واسقِ بنفسك.</p><p hidden>':''}ازرع شجرة في غابة موطن، وتعرّف على الحيوانات والنباتات اللي تعيش معنا في السعودية.</p></div></section>
+  <section class="env-hero"${WPHOTO_URL['المها العربي']?` style="--ph:url(${WPHOTO_URL['المها العربي']})"`:''}><div><h1>${GAMEONLY?'رحلة الزراعة 🌱':'بيئتنا'}</h1><p>${GAMEONLY?'صمّم شخصيتك، واختر مكانًا حقيقيًا في السعودية يحتاج إلى تشجير، وانتقل إليه بالقمر الصناعي وازرع واسقِ بنفسك.</p><p hidden>':''}ازرع شجرة في غابة موطن، وتعرّف على الحيوانات والنباتات التي تعيش معنا في السعودية.</p></div></section>
   <div class="seg" role="tablist"><button type="button" role="tab" data-etab="forest" aria-selected="${envTab==='forest'}">🎮 رحلة الزراعة</button><button type="button" role="tab" data-etab="wild" aria-selected="${envTab==='wild'}">🐾 الحياة الفطرية</button></div>
   ${envTab==='story'?storyHTML():envTab==='forest'?gameHTML()+`<p class="note" style="text-align:center">الأشجار في اللعبة افتراضية · مبادرة السعودية الخضراء تستهدف زراعة ١٠ مليارات شجرة في المملكة</p>`:`<section>
     <div class="chips" id="wf">${Object.entries(WTY).map(([k,t])=>`<button class="chip" data-wf="${k}" aria-pressed="${k===wildF}">${t}</button>`).join('')}</div>
     <div class="grid wgrid" id="wlist" style="margin-top:14px">${wildList()}</div>
   </section>`}</div>`;
 }
-const teaserCount=()=>FOREST.trees.length?`انزرعت لين الحين <b>${treesW(FOREST.trees.length)}</b>.`:'كن أول من يزرع 🌱';
+const teaserCount=()=>FOREST.trees.length?`زُرعت حتى الآن <b>${treesW(FOREST.trees.length)}</b>.`:'كن أول من يزرع 🌱';
 function envTeaser(){
   return `<section class="card env-teaser"><div class="et-art" id="fmini">${forestSVG(FOREST.trees,true)}</div>
-    <div class="et-txt"><span class="tag">بيئتنا · لعبة</span><h2>رحلة الزراعة 🎮</h2><p>سوّ شخصيتك، وروح لمناطق حقيقية تحتاج تشجير، وازرع واسقِ أشجارها بنفسك. <span id="fcount">${teaserCount()}</span></p>
+    <div class="et-txt"><span class="tag">بيئتنا · لعبة</span><h2>رحلة الزراعة 🎮</h2><p>صمّم شخصيتك، واذهب إلى مناطق حقيقية تحتاج إلى تشجير، وازرع واسقِ أشجارها بنفسك. <span id="fcount">${teaserCount()}</span></p>
     <div class="row"><a class="btn pri" href="#env" data-goenv="forest">🎮 ابدأ اللعب</a><a class="btn sec" href="#env" data-goenv="wild">🐾 الحياة الفطرية</a></div></div></section>`;
 }
 function cityWildHTML(c){ const l=WILD.filter(w=>w.c.includes(c.id)); if(!l.length) return '';
@@ -1916,12 +1976,12 @@ function cityWildHTML(c){ const l=WILD.filter(w=>w.c.includes(c.id)); if(!l.leng
 /* ---------- رحلة الزراعة (game) ---------- */
 const GPLACES=[
   {id:'sawda',n:'غابات السودة',c:'abha',tr:['arar','talh','sidr'],goal:100,need:'غابات العرعر في جبال عسير تعاني من الجفاف والتدهور، وزراعة أشجار جديدة تحميها.'},
-  {id:'hanifa',n:'وادي حنيفة',c:'riyadh',tr:['nakhl','sidr','talh'],goal:100,need:'وادي تاريخي في الرياض ينعاد إحياؤه، وكل شجرة ترجع له الحياة والظل.'},
+  {id:'hanifa',n:'وادي حنيفة',c:'riyadh',tr:['nakhl','sidr','talh'],goal:100,need:'وادٍ تاريخي في الرياض يُعاد إحياؤه، وكل شجرة تعيد إليه الحياة والظل.'},
   {id:'thumamah',n:'منتزه الثمامة',c:'riyadh',tr:['talh','sidr','ghaf'],goal:100,need:'زحف الرمال والتصحر شمال الرياض، والأشجار المحلية تثبّت التربة.'},
   {id:'ghada',n:'نفود الغضا',c:'unaizah',tr:['ghaf','arak','talh'],goal:100,need:'رمال متحركة قرب عنيزة، والأشجار تصدّها وتحمي المزارع والطرق.'},
   {id:'ahsa',n:'واحة الأحساء',c:'ahsa',tr:['nakhl','sidr'],goal:100,need:'من أكبر واحات النخيل في العالم، وكل نخلة جديدة تحافظ على الواحة.'},
-  {id:'raghadan',n:'غابة رغدان',c:'baha',tr:['arar','sidr','talh'],goal:100,need:'غابات الباحة تحتاج تجديد بأشجار محلية تتحمل جو الجبال.'},
-  {id:'alula',n:'أودية العلا',c:'alula',tr:['talh','sidr','arak'],goal:100,need:'محميات العلا تعيد الغطاء النباتي المحلي عشان ترجع الحياة الفطرية.'},
+  {id:'raghadan',n:'غابة رغدان',c:'baha',tr:['arar','sidr','talh'],goal:100,need:'غابات الباحة تحتاج إلى تجديد بأشجار محلية تتحمل جو الجبال.'},
+  {id:'alula',n:'أودية العلا',c:'alula',tr:['talh','sidr','arak'],goal:100,need:'محميات العلا تعيد الغطاء النباتي المحلي لتعود الحياة الفطرية.'},
   {id:'disah',n:'وادي الديسة',c:'tabuk',tr:['nakhl','talh','arak'],goal:100,need:'وادٍ بين الجبال فيه عيون ماء، والأشجار تحمي تربته من الانجراف.'}
 ];
 const gpById=Object.fromEntries(GPLACES.map(p=>[p.id,p]));
@@ -1964,23 +2024,23 @@ function charMaker(){
   G.draft=G.draft||{...ch};
   const d=G.draft;
   return `<section class="card cmaker"><div class="cm-prev"><div class="gav big">${charSVG(d)}</div></div>
-    <div class="cm-opts"><h2>سوّ شخصيتك</h2><p class="note">هذي الشخصية اللي بتروح تزرع فيها.</p>
+    <div class="cm-opts"><h2>صمّم شخصيتك</h2><p class="note">هذه هي الشخصية التي ستزرع بها.</p>
       <label class="cm-l">الشكل</label><div class="chips">${CHAR_STYLES.map(([k,t])=>`<button type="button" class="chip" data-cs="${k}" aria-pressed="${d.g===k}">${t}</button>`).join('')}</div>
       <label class="cm-l">لون البشرة</label><div class="swatches">${SKINS.map((c,i)=>`<button type="button" class="sw" data-cskin="${i}" aria-pressed="${d.skin===i}" style="background:${c}" aria-label="لون ${i+1}"></button>`).join('')}</div>
-      <label class="cm-l">لون اللبس</label><div class="swatches">${OUTFITS.map((c,i)=>`<button type="button" class="sw" data-ccol="${i}" aria-pressed="${d.color===i}" style="background:${c}" aria-label="لون ${i+1}"></button>`).join('')}</div>
+      <label class="cm-l">لون اللباس</label><div class="swatches">${OUTFITS.map((c,i)=>`<button type="button" class="sw" data-ccol="${i}" aria-pressed="${d.color===i}" style="background:${c}" aria-label="لون ${i+1}"></button>`).join('')}</div>
       <label class="cm-l" for="cname">اسمها</label><input id="cname" class="cm-in" maxlength="20" placeholder="مثلًا: ورود" value="${esc(d.name||'')}">
-      <button type="button" class="btn pri" data-csave style="margin-top:14px">يلا نبدأ 🌱</button></div></section>`;
+      <button type="button" class="btn pri" data-csave style="margin-top:14px">هيا نبدأ 🌱</button></div></section>`;
 }
 /* ---------- رحلة الزراعة v2: map → fly → explore world ---------- */
 const GLL={sawda:[42.37,18.27],hanifa:[46.6,24.6],thumamah:[46.62,25.25],ghada:[43.95,26.12],ahsa:[49.62,25.42],raghadan:[41.44,20.03],alula:[37.92,26.62],disah:[36.47,27.6]};
 const GFACTS={
-  sawda:['السودة من أعلى المناطق في المملكة، والضباب يغطيها كثير.','العرعر شجرة بطيئة النمو، وبعض أشجاره الكبيرة عمرها مئات السنين.'],
-  hanifa:['وادي حنيفة يمتد أكثر من ١٢٠ كم ويمر بالرياض.','مشروع تأهيل الوادي حوّله من مكان مهمل لمتنزه طبيعي.'],
-  thumamah:['الثمامة منطقة برية شمال الرياض يحبها الناس للكشتات في الشتاء والربيع.','جذور الطلح والسدر تمسك الرمل وتخفف العواصف الترابية.'],
-  ghada:['نفود الغضا سُمّي باسم شجيرة الغضا اللي كانت تنتشر فيه.','الغاف يتحمل الحر الشديد، وجذوره توصل لأعماق بعيدة تحت الأرض.'],
+  sawda:['السودة من أعلى المناطق في المملكة، والضباب يغطيها كثيرًا.','العرعر شجرة بطيئة النمو، وبعض أشجاره الكبيرة عمرها مئات السنين.'],
+  hanifa:['وادي حنيفة يمتد أكثر من ١٢٠ كم ويمر بالرياض.','مشروع تأهيل الوادي حوّله من مكان مهمل إلى متنزه طبيعي.'],
+  thumamah:['الثمامة منطقة برية شمال الرياض يقصدها الناس للتنزه البري في الشتاء والربيع.','جذور الطلح والسدر تمسك الرمل وتخفف العواصف الترابية.'],
+  ghada:['نفود الغضا سُمّي باسم شجيرة الغضا التي كانت تنتشر فيه.','الغاف يتحمل الحر الشديد، وجذوره تصل إلى أعماق بعيدة تحت الأرض.'],
   ahsa:['واحة الأحساء مسجلة في قائمة اليونسكو للتراث العالمي.','في الأحساء أكثر من مليوني نخلة.'],
   raghadan:['غابة رغدان من أشهر غابات الباحة، وتطل على سهول تهامة.','الضباب في جبال الباحة يعطي الأشجار رطوبة إضافية.'],
-  alula:['في العلا محميات طبيعية مثل محمية شرعان.','الأشجار المحلية ترجع الطيور والغزلان للمكان.'],
+  alula:['في العلا محميات طبيعية مثل محمية شرعان.','الأشجار المحلية تعيد الطيور والغزلان إلى المكان.'],
   disah:['وادي الديسة محاط بجبال صخرية حمراء شاهقة.','في الوادي عيون ماء ونخيل وقصب طبيعي.']
 };
 function gameHTML(){
@@ -1988,10 +2048,10 @@ function gameHTML(){
   if(G.step==='play'&&G.place) return playHTML();
   const ch=G.char, mine=FOREST.trees.filter(t=>t.uid===LIVE.uid).length;
   return `<section class="gwrap">
-    <div class="gme card"><div class="gav">${charSVG(ch)}</div><div><b>أهلًا ${esc(ch.name||'يا مزارع')} 👋</b><p>اضغط على مكان في الخريطة، وبنطير لك له عشان تستكشفه وتزرعه.</p>
-      <div class="row"><span class="tag s">🌳 زرعت ${treesW(mine)}</span><button type="button" class="link" data-gedit>${ic('user')} غيّر شخصيتي</button></div></div></div>
+    <div class="gme card"><div class="gav">${charSVG(ch)}</div><div><b>أهلًا ${esc(ch.name||'يا مزارع')} 👋</b><p>اضغط على مكان في الخريطة، وسننتقل بك إليه لتستكشفه وتزرعه.</p>
+      <div class="row"><span class="tag s">🌳 ${mine?'زرعت '+treesW(mine):'لم تزرع بعد'}</span><button type="button" class="link" data-gedit>${ic('user')} غيّر شخصيتي</button></div></div></div>
     <div class="gmapbox" id="gmapbox">${GL?`<div id="gmapG"></div>`:gSvgMap()}
-      <div class="gmb-h"><b>🗺️ وين تبي تزرع؟</b><small>مناطق حقيقية تحتاج تشجير</small></div>
+      <div class="gmb-h"><b>🗺️ أين تريد أن تزرع؟</b><small>مناطق حقيقية تحتاج إلى تشجير</small></div>
       <div class="gfly" id="gfly" hidden><div><span class="gfly-ic">✈️</span><b id="gflyt"></b></div></div></div>
     <details class="glist"><summary>أو اختر من القائمة</summary>
     <div class="grid gplaces" id="gplaces">${GPLACES.map(p=>`<button type="button" class="card gplace" data-gplace="${p.id}"><i>${scene(byId[p.c],400,220)}<span class="tag">${byId[p.c].name}</span></i>
@@ -2015,7 +2075,7 @@ function gInitMap(){
 }
 function gGo(pid){
   if(G.flying) return; const p=gpById[pid]; G.flying=true; try{ const C=window.AudioContext||window.webkitAudioContext; if(C&&!AU.ctx){ AU.ctx=new C(); } AU.ctx&&AU.ctx.resume(); }catch(_){}
-  const fly=$('#gfly'); if(fly){ fly.hidden=false; $('#gflyt').textContent='رايحين لـ'+p.n+'…'; }
+  const fly=$('#gfly'); if(fly){ fly.hidden=false; $('#gflyt').textContent='في الطريق إلى '+p.n+'…'; }
   const done=()=>{ const f=$('#gfly'); if(f) f.classList.add('fade'); setTimeout(()=>{ G.flying=false; gStart(pid); },650); };
   if(MV.game){ const m=MV.game, box=$('#gmapbox'); let fired=false; const go=()=>{ if(fired) return; fired=true; G.flying=false; if(MV.game===m) mpStart(pid); };
     if(box){ box.classList.add('playing'); document.documentElement.classList.add('noscroll'); try{ m.resize(); }catch(_){} }
@@ -2049,16 +2109,16 @@ function playHTML(){
       <div class="glife">${grown>=2?'<span class="bf" style="left:30%;top:52%">🦋</span>':''}${grown>=4?'<span class="bf" style="left:62%;top:58%;animation-delay:-2s">🦋</span>':''}${grown>=3?'<svg class="gbirds2" viewBox="0 0 120 40"><path d="M10 20 q8 -8 16 0 q8 -8 16 0 M60 10 q6 -6 12 0 q6 -6 12 0 M90 26 q5 -5 10 0 q5 -5 10 0" fill="none" stroke="#2F3B36" stroke-width="2.4" stroke-linecap="round"/></svg>':''}</div>
       <div class="gvig"></div>
       <div class="dpad"><button type="button" data-gdir="0,-1" class="up" aria-label="قدام">▲</button><button type="button" data-gdir="-1,0" class="lf" aria-label="يسار">◀</button><button type="button" data-gdir="1,0" class="rt" aria-label="يمين">▶</button><button type="button" data-gdir="0,1" class="dn" aria-label="ورا">▼</button></div>
-      ${grown?`<button type="button" class="gcmp" id="gcmp" aria-pressed="false" data-gcmp>👁 <span>بعد زراعتك</span><small>اضغط وشوف قبل</small></button>`:''}
+      ${grown?`<button type="button" class="gcmp" id="gcmp" aria-pressed="false" data-gcmp>👁 <span>بعد زراعتك</span><small>اضغط لترى ما قبل</small></button>`:''}
     </div>
     <div class="gbar card"><div class="gpick"><span>اختر الشجرة:</span>${p.tr.map(t=>`<button type="button" class="gtp" data-gtree="${t}" aria-pressed="${G.sel===t}">${TPHOTO_URL[t]?`<img src="${TPHOTO_URL[t]}" alt="">`:''}${TREES[t].n}</button>`).join('')}</div>
       <div class="mp-act"><p class="ghint" id="ghint">${gHint()}</p><button type="button" class="btn pri" data-gplant>🌱 ازرع هنا</button></div><div id="gcomm">${gProg(p)}</div></div>
-    ${all?`<div class="gwin card"><div class="gw-av">${charSVG(G.char)}</div><div><h2>أحييت ${p.n}! 🌿</h2><p>زرعت ${treesW(grown)} وسقيتها، والمكان رجعت له الحياة.${G.saved?'':' (ما انحفظت زراعتك هنا، بس شكرًا على المحاولة 💚)'}</p>
-      <div class="row"><button type="button" class="btn sec" data-gcmpshow>👁 قارن قبل وبعد</button><button type="button" class="btn pri" data-cert>📜 شهادتي</button><button type="button" class="btn pri" data-gagain>🌱 جولة ثانية</button><button type="button" class="btn sec" data-gback>الخريطة</button></div></div></div>`:''}
+    ${all?`<div class="gwin card"><div class="gw-av">${charSVG(G.char)}</div><div><h2>أحييت ${p.n}! 🌿</h2><p>زرعت ${treesW(grown)} وسقيتها، وعادت الحياة إلى المكان.${G.saved?'':' (لم تُحفظ زراعتك هنا، لكن شكرًا على المحاولة 💚)'}</p>
+      <div class="row"><button type="button" class="btn sec" data-gcmpshow>👁 قارن قبل وبعد</button><button type="button" class="btn pri" data-cert>📜 شهادتي</button><button type="button" class="btn pri" data-gagain>🌱 جولة أخرى</button><button type="button" class="btn sec" data-gback>الخريطة</button></div></div></div>`:''}
   </section>`;
 }
 const spotHTML=(s,i)=>`<button type="button" class="gspot st-${s.st}" data-spot="${i}" style="left:${s.x}%;top:${s.y}%;--s:${depth(s.y)}" aria-label="حفرة ${i+1}">${s.t?`<div class="gtree"><svg viewBox="-55 -118 110 126">${treeG(s.t,1)}</svg></div>`:''}${s.st==='sapling'?'<span class="gwater">💧</span>':''}</button>`;
-function gHint(){ const s=G.spots; if(s.some(x=>x.st==='sapling')) return '💧 المس قطرة الماء عشان تسقي الشجرة وتكبر'; const n=s.filter(x=>x.st==='grown').length; if(n>=GGOAL) return '🎉 وصلت للهدف! تقدر تكمل تزرع أكثر'; return 'حرّك شخصيتك بالأسهم أو المس الأرض، واختر شجرة واضغط ازرع'; }
+function gHint(){ const s=G.spots; if(s.some(x=>x.st==='sapling')) return '💧 المس قطرة الماء لتسقي الشجرة فتكبر'; const n=s.filter(x=>x.st==='grown').length; if(n>=GGOAL) return '🎉 وصلت للهدف! يمكنك مواصلة الزراعة'; return 'حرّك شخصيتك بالأسهم أو المس الأرض، واختر شجرة واضغط ازرع'; }
 function gSpots(pid,round){ return [];
 }
 function gSpotsOld(pid,round){ let seed=[...pid].reduce((a,c)=>a+c.charCodeAt(0),0)*31+round*977; const r=()=>(seed=(seed*9301+49297)%233280)/233280;
@@ -2108,7 +2168,7 @@ async function gWater(i){
   const sp=document.querySelector(`[data-spot="${i}"]`); if(sp){ sp.classList.add('watering'); const rain=document.createElement('span'); rain.className='grain'; rain.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i>'; sp.appendChild(rain); }
   await new Promise(r=>setTimeout(r,1000));
   s.st='grown'; G.busy=false; gRefreshScene(i,'grow'); gSave(s.t);
-  const grown=G.spots.filter(x=>x.st==='grown').length; const v=$('#gview'); if(v){ v.style.setProperty('--g',Math.min(1,grown/GGOAL)); if(!$('#gcmp')) v.insertAdjacentHTML('beforeend','<button type="button" class="gcmp" id="gcmp" aria-pressed="false" data-gcmp>👁 <span>بعد زراعتك</span><small>اضغط وشوف قبل</small></button>'); }
+  const grown=G.spots.filter(x=>x.st==='grown').length; const v=$('#gview'); if(v){ v.style.setProperty('--g',Math.min(1,grown/GGOAL)); if(!$('#gcmp')) v.insertAdjacentHTML('beforeend','<button type="button" class="gcmp" id="gcmp" aria-pressed="false" data-gcmp>👁 <span>بعد زراعتك</span><small>اضغط لترى ما قبل</small></button>'); }
   const life=document.querySelector('.glife'); if(life){ if(grown===2||grown===4){ const b=document.createElement('span'); b.className='bf'; b.textContent='🦋'; b.style.left=(25+grown*9)+'%'; b.style.top=(50+grown*2)+'%'; life.appendChild(b);} if(grown===3&&!life.querySelector('.gbirds2')) life.insertAdjacentHTML('beforeend','<svg class="gbirds2" viewBox="0 0 120 40"><path d="M10 20 q8 -8 16 0 q8 -8 16 0 M60 10 q6 -6 12 0 q6 -6 12 0 M90 26 q5 -5 10 0 q5 -5 10 0" fill="none" stroke="#2F3B36" stroke-width="2.4" stroke-linecap="round"/></svg>'); }
   if(grown===GGOAL){ store.set('round_'+G.place,G.round+1); setTimeout(()=>{ const y=scrollY; render(); scrollTo(0,y); const w=document.querySelector('.gwin'); if(w) w.scrollIntoView({behavior:'smooth',block:'center'}); },1100); }
 }
@@ -2135,7 +2195,7 @@ function gGround(e){
 /* ---------- غابتي + شهادة + قبل/بعد ---------- */
 function myForestHTML(){
   const mine=FOREST.trees.filter(t=>t.uid===LIVE.uid);
-  if(!mine.length) return `<section class="card myf"><h2>🌳 غابتي</h2><p class="note">لسا ما زرعت شي. اختر مكان من الخريطة وابدأ، وأشجارك بتطلع هنا.</p></section>`;
+  if(!mine.length) return `<section class="card myf"><h2>🌳 غابتي</h2><p class="note">لم تزرع شيئًا بعد. اختر مكانًا من الخريطة وابدأ، وستظهر أشجارك هنا.</p></section>`;
   const by={}; mine.forEach(t=>{ const k=t.p&&gpById[t.p]?t.p:'_'; (by[k]=by[k]||[]).push(t); });
   const types={}; mine.forEach(t=>types[t.t]=(types[t.t]||0)+1);
   const first=Math.min(...mine.map(t=>t.at||Date.now()));
@@ -2168,7 +2228,7 @@ async function makeCert(){
   (places.length?places:['_']).slice(0,4).forEach(pid=>{ const l=mine.filter(t=>pid==='_'?!gpById[t.p]:t.p===pid); x.fillText(`🌳 ${pid==='_'?'غابة الموقع':gpById[pid].n} — ${treesW(l.length)}`,R,y); y+=56; });
   x.fillStyle='#6E7A75'; x.font=F('400 28px'); x.fillText(new Date().toLocaleDateString('ar-SA',{day:'numeric',month:'long',year:'numeric'})+' · شجرة افتراضية تذكّرنا بقيمة الشجرة الحقيقية 💚',R,H-110);
   const url=cv.toDataURL('image/png');
-  const m=document.createElement('div'); m.className='certm'; m.innerHTML=`<div class="certbox card"><img src="${url}" alt="شهادة الزراعة"><div class="row"><button type="button" class="btn pri" data-certsave>⬇️ حفظ الشهادة</button><button type="button" class="btn sec" data-certclose>إغلاق</button></div><p class="note">في الجوال تقدر تضغط على الصورة مطولًا وتحفظها.</p></div>`;
+  const m=document.createElement('div'); m.className='certm'; m.innerHTML=`<div class="certbox card"><img src="${url}" alt="شهادة الزراعة"><div class="row"><button type="button" class="btn pri" data-certsave>⬇️ حفظ الشهادة</button><button type="button" class="btn sec" data-certclose>إغلاق</button></div><p class="note">في الجوال يمكنك الضغط مطولًا على الصورة لحفظها.</p></div>`;
   document.body.appendChild(m); m.dataset.url=url;
 }
 async function saveCert(url){
@@ -2223,7 +2283,7 @@ function mpStart(pid){
 function mpMapClick(e){ if(!MP.on||MP.busy) return; const t=e.originalEvent&&e.originalEvent.target; if(t&&t.closest&&t.closest('button')) return; mpWalk([e.lngLat.lng,e.lngLat.lat]); }
 function mpFace(e,n){ const sx=scrX(e,n); if(Math.abs(sx)>.5) MP.ch.classList.toggle('flip',sx<0); }
 function mpFollow(){ try{ MP.map.jumpTo({center:MP.pos}); }catch(_){} }
-/* ===== حركة المزارع: مشي طبيعي بدون اختراق البيوت والأشجار ===== */
+/* ===== حركة المزارع: مشي طبيعي دون اختراق البيوت والأشجار ===== */
 const MPV=95; /* سرعة المشي (px/ث) مناسبة للحجم الصغير */
 const BLD={t:0,at:null,polys:[],src:null};
 function mpBuildings(){ const m=MP.map, now=performance.now();
@@ -2246,9 +2306,9 @@ function mpBlocked(ll){ const k=mpp(), near=(o,px)=>mDist(ll,o)<px*k;
   for(const [e,n] of [[0,0],[r,0],[-r,0],[0,r],[0,-r]]){ const p=offLL(ll,e,n);
     for(const b of P){ if(p[0]<b.bb[0]||p[1]<b.bb[1]||p[0]>b.bb[2]||p[1]>b.bb[3]) continue; if(mpInRing(p,b.ring)) return true; } }
   return false; }
-/* يجرّب الخطوة، ولو فيه عائق ينزلق حوله بدل ما يخترقه */
+/* يجرّب الخطوة، وإن وُجد عائق انزلق حوله بدل أن يخترقه */
 function mpTry(e,n){ const cur=MP.pos, p0=offLL(cur,e,n); if(!mpBlocked(p0)||mpBlocked(cur)){ MP.side=0; return p0; }
-  const A=[.6,1.1,1.57,2.1], sd=MP.side, order=sd?[...A.map(a=>a*sd),...A.map(a=>-a*sd)]:A.flatMap(a=>[a,-a]);   /* يثبت على نفس الجهة لين يتعدّى العائق */
+  const A=[.6,1.1,1.57,2.1], sd=MP.side, order=sd?[...A.map(a=>a*sd),...A.map(a=>-a*sd)]:A.flatMap(a=>[a,-a]);   /* يثبت على نفس الجهة حتى يتجاوز العائق */
   for(const a of order){ const c=Math.cos(a), sn=Math.sin(a), p=offLL(cur,(e*c-n*sn)*.9,(e*sn+n*c)*.9); if(!mpBlocked(p)){ MP.side=Math.sign(a); return p; } }
   return null; }
 /* الشخصية تمرّ خلف الشجرة أو أمامها حسب موقعها */
@@ -2266,7 +2326,7 @@ function mpWalk(to){ return new Promise(res=>{ cancelAnimationFrame(MP.raf); can
     if(p){ MP.pos=p; MP.chMk.setLngLat(p); mpFollow(); mpDepth(); if(now-lastStep>340){ lastStep=now; sfx('step'); } }
     MP.ch.classList.toggle('walk',!!p); idle=p?0:idle+dt;
     const nd=mDist(MP.pos,to); if(nd<best-sp*.3){ best=nd; bestT=now; }
-    if(idle>.25||now-bestT>wait||now-t0>9000) return done();   /* يلفّ حول العائق، ولو ما فيه طريق يوقف بدل ما يخترقه */
+    if(idle>.25||now-bestT>wait||now-t0>9000) return done();   /* يلفّ حول العائق، وإن لم يوجد طريق توقف بدل أن يخترقه */
     MP.raf=requestAnimationFrame(step); };
   MP.raf=requestAnimationFrame(step); }); }
 function mpMove(){
@@ -2292,7 +2352,7 @@ async function mpPlant(){
   const sp={ll,st:'empty',t:null,el}; MP.spots.push(sp); sp.mk=mpMark(el,ll);
   await new Promise(r=>setTimeout(r,1100)); if(!MP.on) return; MP.ch.classList.remove('dig');
   sp.st='sapling'; sp.t=t; el.className='mpspot st-sapling'; el.innerHTML=''; el.appendChild(mpTreeEl(t,.3,'sap')); el.insertAdjacentHTML('beforeend','<span class="gwater">💧</span>');
-  mpHint('💧 اضغط «اسقِ» عشان تكبر الشجرة'); MP.busy=false; sfx('chime'); mpUpdateAct();
+  mpHint('💧 اضغط «اسقِ» لتكبر الشجرة'); MP.busy=false; sfx('chime'); mpUpdateAct();
 }
 async function mpSpot(i){
   const s=MP.spots[i]; if(!s||MP.busy||s.st!=='sapling') return;
@@ -2303,14 +2363,14 @@ async function mpSpot(i){
   s.st='grown'; s.el.className='mpspot st-grown'; s.el.innerHTML=''; s.el.appendChild(mpTreeEl(s.t,1,'grow')); s.el.insertAdjacentHTML('beforeend','<span class="gplus">+١ 🌿</span>');
   const n=MP.spots.filter(x=>x.st==='grown').length; if(n%3===0) s.el.insertAdjacentHTML('beforeend','<span class="mpbf">🦋</span>');
   MP.green.push(ringPoly(s.ll,18),ringPoly(s.ll,10)); mpGreen(); gSave(s.t); sfx('win');
-  const c=$('#mpcount'); if(c) c.textContent=`🌳 ${nAr(n)}/${nAr(GGOAL)}`; mpHint(n>=GGOAL?'🎉 وصلت للهدف! كمّل لو تبي':'🌱 امشِ لمكان ثاني وازرع');
-  if(n===1&&!$('#mpcmp')&&$('#mphud')) $('#mphud').insertAdjacentHTML('beforeend','<button type="button" class="gcmp mpcmp" id="mpcmp" aria-pressed="false" data-mpcmp>👁 <span>بعد زراعتك</span><small>اضغط وشوف قبل</small></button>');
+  const c=$('#mpcount'); if(c) c.textContent=`🌳 ${nAr(n)}/${nAr(GGOAL)}`; mpHint(n>=GGOAL?'🎉 وصلت للهدف! واصل إن شئت':'🌱 امشِ إلى مكان آخر وازرع');
+  if(n===1&&!$('#mpcmp')&&$('#mphud')) $('#mphud').insertAdjacentHTML('beforeend','<button type="button" class="gcmp mpcmp" id="mpcmp" aria-pressed="false" data-mpcmp>👁 <span>بعد زراعتك</span><small>اضغط لترى ما قبل</small></button>');
   MP.busy=false; mpUpdateAct(); if(n===GGOAL) setTimeout(mpWin,900);
 }
 function mpCompare(on){ const b=$('#mpcmp'), box=$('#gmapbox'); if(!b||!box) return; b.setAttribute('aria-pressed',String(on)); b.querySelector('span').textContent=on?'قبل زراعتك':'بعد زراعتك'; box.classList.toggle('before',on); try{ MP.map.setLayoutProperty('wjgreen','visibility',on?'none':'visible'); }catch(_){} }
 function mpWin(){ if(!MP.on) return; store.set('round_'+MP.pid,G.round+1); const p=gpById[MP.pid]; try{ MP.map.easeTo({center:MP.pos,zoom:17.1,pitch:55,bearing:MP.map.getBearing()+40,duration:2600}); }catch(_){}
-  $('#mpwin').innerHTML=`<div class="gwin card mpwincard"><div class="gw-av">${charSVG(G.char)}</div><div><h2>أحييت ${p.n}! 🌿</h2><p>زرعت ${treesW(GGOAL)} على الأرض الحقيقية، وتقدر تكمل تزرع أكثر.${G.saved?'':' (ما انحفظت زراعتك هنا، بس شكرًا 💚)'}</p>
-    <div class="row"><button type="button" class="btn pri" data-cert>📜 شهادتي</button><button type="button" class="btn sec" data-mpclosewin>كمّل الزراعة</button><button type="button" class="btn sec" data-mpagain>🌱 جولة ثانية</button><button type="button" class="btn sec" data-mpback>الخريطة</button></div></div></div>`; }
+  $('#mpwin').innerHTML=`<div class="gwin card mpwincard"><div class="gw-av">${charSVG(G.char)}</div><div><h2>أحييت ${p.n}! 🌿</h2><p>زرعت ${treesW(GGOAL)} على الأرض الحقيقية، ويمكنك مواصلة الزراعة.${G.saved?'':' (لم تُحفظ زراعتك هنا، لكن شكرًا 💚)'}</p>
+    <div class="row"><button type="button" class="btn pri" data-cert>📜 شهادتي</button><button type="button" class="btn sec" data-mpclosewin>واصل الزراعة</button><button type="button" class="btn sec" data-mpagain>🌱 جولة أخرى</button><button type="button" class="btn sec" data-mpback>الخريطة</button></div></div></div>`; }
 function mpCloseWin(){ const w=$('#mpwin'); if(w) w.innerHTML=''; try{ MP.map.easeTo({center:MP.pos,zoom:17.9,pitch:58,duration:900}); }catch(_){} }
 async function mpInfo(i){ const el=document.querySelector(`[data-minfo="${i}"]`); if(!el||MP.busy) return; MP.busy=true; const [e,n]=scr2m(-30,-4); await mpWalk(offLL(el._ll,e,n)); MP.busy=false; if(!MP.on) return; el.classList.add('seen'); sfx('chime');
   const b=$('#mpbub'); if(!b) return; b.textContent='💡 '+GFACTS[MP.pid][i]; b.hidden=false; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); clearTimeout(mpInfo.t); mpInfo.t=setTimeout(()=>{ b.hidden=true; },6000); }
@@ -2332,7 +2392,7 @@ function storyHTML(){
       <div class="st-hud"><span id="stdrops">💧 ٠/٣</span><button type="button" class="st-mute" id="stmute" aria-label="الصوت">🔊</button></div>
       <div class="st-act" id="stact" hidden></div>
       <div class="st-ctl"><button type="button" data-sdir="-1" aria-label="يسار">◀</button><button type="button" data-sdir="1" aria-label="يمين">▶</button></div>
-      <div class="st-cover" id="stcover"><div><small>الحكاية · الفصل الأول</small><h2>نخلة جدّتي</h2><p>جدّة ريم عطتها شتلة نخلة وقالت: «ازرعيها عند العين قبل لا تغيب الشمس». امشي مع ريم وحوارها الصغير عبر النفود، واجمعي ٣ قطرات ماء للشتلة.</p><button type="button" class="btn pri" id="ststart">▶ ابدئي الحكاية</button><small class="st-tip">الأسهم أو اضغطي مطولًا يمين ويسار الشاشة · شغّلي الصوت 🎧</small></div></div>
+      <div class="st-cover" id="stcover"><div><small>الحكاية · الفصل الأول</small><h2>نخلة جدّتي</h2><p>أعطت الجدّة ريمَ شتلة نخلة وقالت: «ازرعيها عند العين قبل أن تغيب الشمس». امشي مع ريم وحُوارها الصغير عبر النفود، واجمعي ٣ قطرات ماء للشتلة.</p><button type="button" class="btn pri" id="ststart">▶ ابدئي الحكاية</button><small class="st-tip">الأسهم أو اضغطي مطولًا على يمين الشاشة أو يسارها · شغّلي الصوت 🎧</small></div></div>
     </div>
     <p class="note" style="text-align:center">الرسم والأصوات والموسيقى كلها مصنوعة بالكود · الفصل الثاني قريبًا</p>
   </section>`;
@@ -2358,12 +2418,12 @@ function stUpdate(dt,t){
   if(S.phase==='walk'){
     if(S.dir){ S.px=Math.max(20,Math.min(END+40,S.px+S.dir*34*dt)); S.face=S.dir; S.walkT+=dt*9; S.stepAcc+=dt; if(S.stepAcc>.28){ S.stepAcc=0; sfx('step'); } }
     S.camel=lerp(S.camel,S.px-18*S.face,Math.min(1,dt*2.2));
-    S.drops.forEach((d,i)=>{ if(!d.got&&Math.abs(d.x-S.px)<7){ d.got=1; S.got++; sfx('chime'); $('#stdrops').textContent=`💧 ${nAr(S.got)}/٣`; say('d'+i,['قطرة أولى 💧 الشتلة بتفرح','باقي وحدة… الشمس قاعدة تنزل','٣ قطرات! يلا نروح للعين قبل الغروب'][S.got-1]); } });
-    if(S.px>120) say('a','ريم: «حوارنا تعب؟ شوي ونوصل يا صغيري»');
-    if(Math.abs(S.gaz.x-S.px)<60&&!S.gaz.run){ S.gaz.run=1; say('g','غزال ريم 🦌 … شافنا وهرب للكثبان'); }
+    S.drops.forEach((d,i)=>{ if(!d.got&&Math.abs(d.x-S.px)<7){ d.got=1; S.got++; sfx('chime'); $('#stdrops').textContent=`💧 ${nAr(S.got)}/٣`; say('d'+i,['قطرة أولى 💧 ستفرح الشتلة','بقيت واحدة… الشمس تغرب','٣ قطرات! هيا نذهب إلى العين قبل الغروب'][S.got-1]); } });
+    if(S.px>120) say('a','ريم: «هل تعب حُوارنا؟ قليلًا ونصل يا صغيري»');
+    if(Math.abs(S.gaz.x-S.px)<60&&!S.gaz.run){ S.gaz.run=1; say('g','غزال ريم 🦌 … رآنا وهرب إلى الكثبان'); }
     if(S.gaz.run) S.gaz.x+=dt*60;
     const act=$('#stact');
-    if(S.px>END-30){ if(S.got>=3){ act.hidden=false; if(!$('#stplant')) act.innerHTML='<button type="button" class="btn pri" id="stplant">🌱 ازرعي الشتلة</button>'; } else { act.hidden=true; say('need'+S.got,'وصلنا العين… بس الشتلة تحتاج ٣ قطرات ماء. ارجعي اجمعيها 💧',3500); S.said['need'+S.got]=1; } }
+    if(S.px>END-30){ if(S.got>=3){ act.hidden=false; if(!$('#stplant')) act.innerHTML='<button type="button" class="btn pri" id="stplant">🌱 ازرعي الشتلة</button>'; } else { act.hidden=true; say('need'+S.got,'وصلنا إلى العين… لكن الشتلة تحتاج إلى ٣ قطرات ماء. عودي واجمعيها 💧',3500); S.said['need'+S.got]=1; } }
     else act.hidden=true;
   }
   if(S.phase==='plant'||S.phase==='end'){ S.px=lerp(S.px,END+16,Math.min(1,dt*2)); S.face=-1; }
@@ -2372,7 +2432,7 @@ function stUpdate(dt,t){
   if(Math.random()<dt*.15&&S.birds.length<3) S.birds.push({x:S.px+120,y:14+Math.random()*16,v:10+Math.random()*8,ph:Math.random()*6});
   S.birds.forEach(b=>b.x-=b.v*dt); S.birds=S.birds.filter(b=>b.x>S.px-140);
 }
-function stEnd(){ const a=$('#stact'); a.hidden=false; a.innerHTML=`<div class="st-endc"><h3>انتهى الفصل الأول 🌴</h3><p>زرعت ريم نخلة جدّتها عند العين، والحوار نام جنبها تحت النجوم.</p><div class="row"><button type="button" class="btn sec" id="stagain">↺ عيدي الفصل</button><a class="btn pri" href="#env" data-goenv="forest">🎮 ازرعي في رحلة الزراعة</a></div></div>`; say('end','ريم: «نامي يا نخلتي… بكرة نجيب لك ماء» 🌙',6000); }
+function stEnd(){ const a=$('#stact'); a.hidden=false; a.innerHTML=`<div class="st-endc"><h3>انتهى الفصل الأول 🌴</h3><p>زرعت ريم نخلة جدّتها عند العين، ونام الحُوار بجانبها تحت النجوم.</p><div class="row"><button type="button" class="btn sec" id="stagain">↺ أعيدي الفصل</button><a class="btn pri" href="#env" data-goenv="forest">🎮 ازرعي في رحلة الزراعة</a></div></div>`; say('end','ريم: «نامي يا نخلتي… غدًا نأتيك بالماء» 🌙',6000); }
 function stDraw(t){
   const S=ST, x=S.x, k=S.k, W=S.W, H=S.H; if(!W) return;
   const prog=Math.min(1,S.px/END), dusk=S.phase==='end'?1:prog*.85+ (S.phase==='plant'?S.grow*.15:0);
@@ -2483,7 +2543,7 @@ function sfx(k){ const c=AU.ctx; if(!c||!AU.master) return; const t=c.currentTim
   if(k==='win'){ [587.3,740,880,1174.7].forEach((f,i)=>setTimeout(()=>pluck(f,.13),i*160)); }
 }
 function stopAudio(){ clearTimeout(AU.timer); AU.nodes.forEach(n=>{try{n.stop();}catch(_){}}); AU.nodes=[]; if(AU.master){ try{AU.master.disconnect();}catch(_){} AU.master=null; } }
-function stStart(){ const c=$('#stcover'); if(c) c.classList.add('out'); setTimeout(()=>{ if(c) c.hidden=true; },600); ST.run=true; ST.phase='walk'; startAudio(); setTimeout(()=>say('i','ريم: «يلا يا حوار… العين ورا هالكثبان» 🐪',4600),700); }
+function stStart(){ const c=$('#stcover'); if(c) c.classList.add('out'); setTimeout(()=>{ if(c) c.hidden=true; },600); ST.run=true; ST.phase='walk'; startAudio(); setTimeout(()=>say('i','ريم: «هيا يا حُوار… العين خلف هذه الكثبان» 🐪',4600),700); }
 
 let gQueue=Promise.resolve();
 function gSave(t){
@@ -2534,7 +2594,7 @@ document.addEventListener('click',e=>{
   if(t.closest('#mpmute')){ AU.on=!AU.on; if(AU.master) AU.master.gain.value=AU.on?.9:0; $('#mpmute').textContent=AU.on?'🔊':'🔈'; return; }
   if(t.closest('#mpjoy')) return;
   if(t.closest('#ststart')){ stStart(); return; }
-  if(t.closest('#stplant')){ ST.phase='plant'; $('#stact').hidden=true; sfx('chime'); say('p','ريم تحفر بإيدها الصغيرة… وتسقي الشتلة بالقطرات الثلاث 💧',5000); return; }
+  if(t.closest('#stplant')){ ST.phase='plant'; $('#stact').hidden=true; sfx('chime'); say('p','ريم تحفر بيدها الصغيرة… وتسقي الشتلة بالقطرات الثلاث 💧',5000); return; }
   if(t.closest('#stagain')){ storyInit(); return; }
   if(t.closest('#stmute')){ AU.on=!AU.on; if(AU.master) AU.master.gain.value=AU.on?.9:0; $('#stmute').textContent=AU.on?'🔊':'🔈'; return; }
   if(t.closest('[data-sdir]')) return;
@@ -2578,9 +2638,9 @@ document.addEventListener('click',e=>{
   if(t.closest('[data-quiz]')){ quiz(); return; }
   const pl=t.closest('[data-plan]'); if(pl){ plan=buildPlan(pl.dataset.plan, pl.dataset.days?+pl.dataset.days:(plan&&plan.city===pl.dataset.plan?plan.days:2)); store.set('plan',plan); if(location.hash==='#plan') render(); else location.hash='plan'; return; }
   const pd=t.closest('#pdays button'); if(pd){ planDays=+pd.dataset.d; document.querySelectorAll('#pdays button').forEach(x=>x.setAttribute('aria-pressed',String(x===pd))); return; }
-  const rm=t.closest('[data-rm]'); if(rm){ const [d,s]=rm.dataset.rm.split('-').map(Number); plan.items[d].splice(s,1); store.set('plan',plan); $('#plist').innerHTML=planList(); toast('انحذف النشاط'); return; }
+  const rm=t.closest('[data-rm]'); if(rm){ const [d,s]=rm.dataset.rm.split('-').map(Number); plan.items[d].splice(s,1); store.set('plan',plan); $('#plist').innerHTML=planList(); toast('حُذف النشاط'); return; }
   if(t.closest('#pclear')){ plan=null; store.set('plan',null); render(); return; }
-  const dl=t.closest('[data-del]'); if(dl){ const [cid,i]=dl.dataset.del.split('-'); extra[cid].splice(+i,1); if(!extra[cid].length) delete extra[cid]; store.set('extra',extra); render(); toast('انحذف المكان'); return; }
+  const dl=t.closest('[data-del]'); if(dl){ const [cid,i]=dl.dataset.del.split('-'); extra[cid].splice(+i,1); if(!extra[cid].length) delete extra[cid]; store.set('extra',extra); render(); toast('حُذف المكان'); return; }
   const gg=t.closest('[data-geo]'); if(gg){ const [cid,i]=gg.dataset.geo.split('|'); geoPlace(cid,+i); return; }
   const mc=t.closest('[data-mc]'); if(mc){ $('#msugg').hidden=true; pickCity(mc.dataset.mc); return; }
   const mll=t.closest('[data-ll]'); if(mll){ $('#msugg').hidden=true; const [lo,la]=mll.dataset.ll.split(',').map(Number); if(MV.home) dropPin(MV.home,lo,la,mll.dataset.n); return; }
@@ -2591,7 +2651,7 @@ document.addEventListener('click',e=>{
   const rt=t.closest('[data-rate]'); if(rt){ draft.rating=+rt.dataset.rate; document.querySelectorAll('[data-rate]').forEach(x=>x.setAttribute('aria-pressed',String(x===rt))); return; }
   if(t.closest('#cphotoX')){ if(draft.preview) URL.revokeObjectURL(draft.preview); draft.file=null; draft.preview=null; refreshComm(); return; }
   const lb=t.closest('[data-lb]'); if(lb){ const v=PICS[lb.dataset.lb]; if(typeof v!=='string') return; const L=$('#layer'); L.innerHTML='<div class="lb"><img alt="صورة من زائر"></div>'; L.querySelector('img').src=v; L.onclick=()=>{L.innerHTML='';}; return; }
-  const dp=t.closest('[data-delpost]'); if(dp){ const [u,i]=dp.dataset.delpost.split('|'); if(dp.dataset.sure){ deletePost(u,i); } else { dp.dataset.sure='1'; dp.textContent='متأكد؟ اضغط مرة ثانية للحذف'; setTimeout(()=>{ if(dp.isConnected){ delete dp.dataset.sure; dp.textContent='حذف'; } },4000); } return; }
+  const dp=t.closest('[data-delpost]'); if(dp){ const [u,i]=dp.dataset.delpost.split('|'); if(dp.dataset.sure){ deletePost(u,i); } else { dp.dataset.sure='1'; dp.textContent='هل أنت متأكد؟ اضغط مرة أخرى للحذف'; setTimeout(()=>{ if(dp.isConnected){ delete dp.dataset.sure; dp.textContent='حذف'; } },4000); } return; }
   if(!t.closest('#hs')) { const s=$('#hsugg'); if(s) s.hidden=true; }
 });
 document.addEventListener('keydown',e=>{ const pin=e.target.closest&&e.target.closest('.pin'); if(pin&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pin.dispatchEvent(new MouseEvent('click',{bubbles:true}));} });
@@ -2605,7 +2665,7 @@ document.addEventListener('input',e=>{
     const q=e.target.value.trim(), box=$('#hsugg');
     if(!q){box.hidden=true;return;}
     const res=[]; CITIES.forEach(c=>{ if(c.name.includes(q)||c.region.includes(q)) res.push([c,c.name,c.region]); placesOf(c).forEach(p=>{ if(p.n.includes(q)) res.push([c,p.n,c.name]); }); });
-    box.innerHTML=res.length?res.slice(0,6).map(([c,a,b])=>`<button data-c="${c.id}">${ic('pin')}<span>${esc(a)}</span><small>${esc(b)}</small></button>`).join(''):`<button disabled><span>ما فيه نتائج</span></button>`;
+    box.innerHTML=res.length?res.slice(0,6).map(([c,a,b])=>`<button data-c="${c.id}">${ic('pin')}<span>${esc(a)}</span><small>${esc(b)}</small></button>`).join(''):`<button disabled><span>لا توجد نتائج</span></button>`;
     box.hidden=false;
   }
 });
@@ -2615,7 +2675,7 @@ document.addEventListener('submit',e=>{
   if(e.target.id==='cform'){ if(!draft.busy) submitPost($('#comm').dataset.city); return; }
   if(e.target.id==='pform'){ const cid=$('#pcity').value; const d=planDays||(plan?plan.days:2); plan=buildPlan(cid,d); planDays=null; store.set('plan',plan); render(); toast('رتّبنا رحلتك ✓'); }
   if(e.target.id==='aform'){ const cid=$('#acity').value; const n=$('#aname').value.trim(), d=$('#adesc').value.trim(); if(!n||!d) return;
-    (extra[cid]=extra[cid]||[]).push({n,d,t:$('#atime').value}); store.set('extra',extra); render(); toast('انضاف المكان إلى '+byId[cid].name); }
+    (extra[cid]=extra[cid]||[]).push({n,d,t:$('#atime').value}); store.set('extra',extra); render(); toast('أُضيف المكان إلى '+byId[cid].name); }
 });
 addEventListener('hashchange',render);
 render();
