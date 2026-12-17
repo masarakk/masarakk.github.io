@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسارك — دليلك للخدمات الإلكترونية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{--ink:#0f2a3d;--deep:#0b2233;--teal:#1f9e94;--mint:#7fd8cf;--sand:#f6f3ec;--card:#fff;--mut:#5d7180;--line:#e3e9ec}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Tajawal","SF Arabic","Segoe UI",Tahoma,sans-serif;background:var(--sand);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:radial-gradient(1200px 600px at 80% -10%,#1f9e9455,transparent 60%),linear-gradient(160deg,#0b2233 0%,#12384f 100%);color:#fff;padding:78px 0 96px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -1px -10%;height:90px;background:var(--sand);border-radius:50% 50% 0 0/100% 100% 0 0}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff24;padding:6px 14px;border-radius:30px;font-size:13px;color:#cdeeea}
+.logo{display:flex;align-items:center;gap:16px;margin:26px 0 14px}
+.compass{width:74px;height:74px;flex-shrink:0;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h1{font-size:clamp(46px,9vw,78px);font-weight:800;line-height:1.1;letter-spacing:-.5px}
+.hero p.lead{font-size:clamp(17px,2.6vw,21px);color:#d7e7ee;max-width:620px;margin-top:8px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;position:relative;z-index:2}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:12px;font-weight:700;font-size:16px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.b1{background:var(--mint);color:var(--deep);box-shadow:0 10px 30px #7fd8cf40}
+.b2{border:1.5px solid #ffffff40;color:#fff}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">🧭 مسارك · قسم تقنية التجارة الإلكترونية</span>
+    <div class="logo">
+      <svg class="compass" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="46" fill="none" stroke="#7fd8cf" stroke-width="3" opacity=".9"/>
+        <circle cx="50" cy="50" r="36" fill="none" stroke="#7fd8cf" stroke-width="1" opacity=".35" stroke-dasharray="3 5"/>
+        <polygon points="50,12 58,50 50,46 42,50" fill="#7fd8cf"/>
+        <polygon points="50,88 42,50 50,54 58,50" fill="#ffffff" opacity=".85"/>
+        <circle cx="50" cy="50" r="5" fill="#0b2233" stroke="#7fd8cf" stroke-width="2"/>
+      </svg>
+      <h1>مسارك</h1>
+    </div>
+    <p class="lead">دليلك الأسهل للخدمات الإلكترونية في الكلية التقنية — كل خدمة مشروحة خطوة بخطوة، في مكان واحد.</p>
+    <div class="cta">
+      <a class="btn b1" href="https://masarakk.github.io" target="_blank" rel="noopener">🔗 زيارة الموقع</a>
+      <a class="btn b2" href="#preview">👁️ تصفّح المعاينة</a>
+    </div>
+  </div>
+</header>
+
+<style>
+section{padding:64px 0}
+.kick{color:var(--teal);font-weight:700;font-size:14px;letter-spacing:.5px}
+h2{font-size:clamp(28px,4.4vw,38px);font-weight:800;margin:4px 0 14px;line-height:1.3}
+.sub{color:var(--mut);font-size:17px;max-width:700px}
+.story{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 22px;position:relative}
+.st .n{font-size:13px;font-weight:800;color:#fff;background:var(--teal);width:30px;height:30px;border-radius:9px;display:grid;place-items:center;margin-bottom:14px}
+.st h3{font-size:19px;margin-bottom:6px}
+.st p{color:var(--mut);font-size:15.5px}
+@media(max-width:760px){.story{grid-template-columns:1fr}}
+</style>
+<section>
+  <div class="wrap">
+    <div class="rv">
+      <span class="kick">فكرة المشروع</span>
+      <h2>من الضياع بين المنصات… إلى مسار واحد واضح</h2>
+      <p class="sub">تتعامل المتدربة مع خدمات إلكترونية كثيرة موزعة على أكثر من منصة، وغالبًا ما تحتاج تسأل أو تبحث طويلًا لتعرف الطريقة. «مسارك» يجمع هذا كله ويشرحه ببساطة.</p>
+    </div>
+    <div class="story">
+      <div class="st rv"><div class="n">١</div><h3>المشكلة</h3><p>خدمات متفرقة، وخطوات غير واضحة، ووقت يضيع في السؤال والبحث.</p></div>
+      <div class="st rv"><div class="n">٢</div><h3>الحل</h3><p>منصة واحدة تجمع الخدمات وتشرح كل خدمة خطوة بخطوة بلغة سهلة.</p></div>
+      <div class="st rv"><div class="n">٣</div><h3>الأثر</h3><p>وصول أسرع لأي خدمة، واعتماد أقل على السؤال، وتجربة أوضح للمتدربة.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.feat{background:var(--deep);color:#fff;border-radius:28px;padding:54px 34px;margin:0 22px}
+.feat .kick{color:var(--mint)}
+.feat .sub{color:#b9cfda}
+.fg{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:30px}
+.fi{display:flex;gap:15px;background:#ffffff0d;border:1px solid #ffffff17;border-radius:16px;padding:20px}
+.fi .ic{font-size:26px;width:50px;height:50px;border-radius:13px;background:#7fd8cf1f;display:grid;place-items:center;flex-shrink:0}
+.fi h3{font-size:17.5px;margin-bottom:3px}
+.fi p{color:#b9cfda;font-size:15px}
+@media(max-width:760px){.fg{grid-template-columns:1fr}.feat{padding:40px 20px;margin:0 12px}}
+</style>
+<div class="feat rv">
+  <div class="wrap" style="padding:0">
+    <span class="kick">مميزات الموقع</span>
+    <h2>كل ما تحتاجه المتدربة… بضغطة</h2>
+    <div class="fg">
+      <div class="fi"><div class="ic">🧭</div><div><h3>دليل الخدمات الإلكترونية</h3><p>شرح مرتّب لكل خدمة، خطوة بخطوة، بدون تعقيد.</p></div></div>
+      <div class="fi"><div class="ic">🔎</div><div><h3>بحث في أخبار الكليات</h3><p>صفحة تعرض آخر أخبار الكليات التقنية وتسهّل البحث فيها.</p></div></div>
+      <div class="fi"><div class="ic">📱</div><div><h3>مناسب للجوال</h3><p>تصميم يشتغل بسلاسة على الجوال، لأنه الجهاز الأقرب للمتدربة.</p></div></div>
+      <div class="fi"><div class="ic">🚀</div><div><h3>قابل للتوسّع</h3><p>مبني ليشمل مستقبلًا كليات تقنية وجامعات أخرى.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<style>
+.pv{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.phone{width:300px;height:610px;border-radius:44px;background:#0b2233;padding:12px;box-shadow:0 30px 70px #0b223340,0 0 0 2px #1d4a63 inset;position:relative}
+.phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:90px;height:24px;background:#0b2233;border-radius:20px;z-index:2}
+.phone iframe{width:100%;height:100%;border:0;border-radius:34px;background:#fff}
+.pv .pts{list-style:none;margin-top:22px}
+.pv .pts li{padding:10px 0;border-bottom:1px dashed var(--line);font-size:16px;display:flex;gap:10px}
+.pv .pts li b{color:var(--teal)}
+.link{display:inline-flex;align-items:center;gap:8px;margin-top:24px;background:var(--teal);color:#fff;padding:12px 22px;border-radius:12px;font-weight:700}
+@media(max-width:760px){.pv{grid-template-columns:1fr;justify-items:center;text-align:right}.phone{width:270px;height:550px}}
+</style>
+<section id="preview">
+  <div class="wrap pv">
+    <div class="rv">
+      <span class="kick">معاينة حيّة</span>
+      <h2>جرّبي الموقع من هنا مباشرة</h2>
+      <p class="sub">المعاينة جنبك هي الموقع الحقيقي وهو شغّال — تقدرين تتصفحينه وتضغطين على صفحاته.</p>
+      <ul class="pts">
+        <li><b>←</b> تصفّح الخدمات من داخل الإطار</li>
+        <li><b>←</b> أو افتحي الموقع كامل في صفحة جديدة</li>
+      </ul>
+      <a class="link" href="https://masarakk.github.io" target="_blank" rel="noopener">masarakk.github.io ↗</a>
+    </div>
+    <div class="phone rv"><iframe src="https://masarakk.github.io" title="معاينة موقع مسارك" loading="lazy"></iframe></div>
+  </div>
+</section>
+
+<style>
+.team{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tg{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:30px}
+.tm{text-align:center;padding:22px 10px;border-radius:18px;background:var(--sand);border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
+.tm:hover{transform:translateY(-4px);box-shadow:0 14px 30px #0f2a3d14}
+.av{width:62px;height:62px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-size:24px;font-weight:800;color:#fff;background:linear-gradient(140deg,var(--teal),#12384f)}
+.tm b{display:block;font-size:16px;line-height:1.5}
+.sup{display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:10px 22px;border-radius:30px;background:var(--deep);color:#b9cfda;font-size:15px}
+.sup b{color:var(--mint);font-size:17px}
+@media(max-width:860px){.tg{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:380px){.tg{grid-template-columns:1fr}}
+</style>
+<section class="team">
+  <div class="wrap">
+    <div class="rv" style="text-align:center">
+      <span class="kick">فريق العمل</span>
+      <h2>صُنع بأيدي متدربات الكلية</h2>    </div>
+    <div class="tg">
+      <div class="tm rv"><div class="av">و</div><b>ورود عواض حسين</b></div>
+      <div class="tm rv"><div class="av">ر</div><b>ريوف سعد الحربي</b></div>
+      <div class="tm rv"><div class="av">و</div><b>وليف فهد الحربي</b></div>
+      <div class="tm rv"><div class="av">ر</div><b>ريماس موسى المبرك</b></div>
+      <div class="tm rv"><div class="av">ج</div><b>جنى السدراني</b></div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{padding:38px 0 46px;text-align:center;color:var(--mut);font-size:15px}
+footer b{color:var(--ink)}
+</style>
+<footer>
+  <div class="wrap">
+    <b>الكلية التقنية للبنات بعنيزة</b><br>
+    قسم تقنية التجارة الإلكترونية
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll(".rv");
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+  els.forEach(function(e,i){e.style.transitionDelay=(i%5)*0.08+"s";io.observe(e)});
+})();
+</script>
+</body>
+</html>
